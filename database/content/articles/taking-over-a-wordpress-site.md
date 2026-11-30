@@ -6,12 +6,11 @@ services:
   - wordpress
 seo_title: "Taking over a WordPress site: a first-hour checklist"
 seo_description: "What I check in the first hour with an inherited WordPress site: backups, versions, plugins, logins, hosting and speed. Most you can run yourself."
-status: draft
 ---
 
 A lot of WordPress sites aren't new when they reach me. Someone built them a few years ago, then moved on. The site still works, mostly. But it's slow, an update broke the contact form, or nobody is quite sure who has the login.
 
-Before I change anything, I spend an hour finding out what I've been handed. Not fixing. Just looking. That hour decides whether the site needs a rescue or a rebuild, and it stops me breaking something I didn't know was there.
+Before I change anything, I spend an hour finding out what I've been handed. I look rather than fix. That hour decides whether the site needs a rescue or a rebuild, and it stops me breaking something I didn't know was there.
 
 Here's what I check, in the order I check it. You can run a lot of it yourself.
 
@@ -46,7 +45,7 @@ The plugin list says a lot about a site's history. For each one, I ask:
 - **Does anything use it?** Deactivated plugins still sit on the server. Active ones that duplicate each other (two SEO plugins, three caching plugins) fight.
 - **Is there a page builder?** Elementor, Divi or WPBakery shape everything else. They decide how hard the site is to speed up and how hard it is to move away from.
 
-[Chris to add: a real example of a plugin list that told the story of a site]
+A typical list on an inherited site has a separate plugin for each job: forms, SEO, redirects, email, backups, caching and security, often with two for some of them, from as many different authors, each updating on its own schedule.
 
 ## 04 Who can log in?
 
@@ -112,8 +111,6 @@ The last few checks are about things that fail without telling anyone:
 - A test message through every form
 - Uptime monitoring, staging and cookie consent
 
-A downloadable version of this checklist is coming soon.
-
 ## Rescue or rebuild?
 
 After an hour I usually have a good sense of which way it goes. These are the signals I weigh:
@@ -126,9 +123,9 @@ After an hour I usually have a good sense of which way it goes. These are the si
 | Slow because of images, caching or hosting | Slow because of the page builder and how pages are built |
 | The content is right and the structure works | The site no longer matches what the business does |
 
-Neither is a failure. A rescue keeps what works and fixes what doesn't. A rebuild is worth it when the foundations cost more to prop up than to replace. When I rebuild, I use a block theme and one small plugin of my own, built around the site's content rather than a page builder, so the next person to take it over has an easier first hour than I did.
+Neither is a failure. A rescue keeps what works and fixes what doesn't. A rebuild is worth it when the foundations cost more to prop up than to replace.
 
-[Chris to confirm: happy to mention the block theme and own plugin approach here]
+When I rebuild, I use a plain theme built around the site's content, edited with custom Gutenberg blocks or ACF fields, whichever suits the people who'll update it. Forms, SEO, redirects, email, backups, caching and security come from one plugin of my own rather than a separate plugin for each. The code is the client's to keep, so the next person to take it over has an easier first hour than I did.
 
 ## Next step
 
