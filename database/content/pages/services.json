@@ -184,8 +184,8 @@
           },
           {
             "number": "03",
-            "name": "AI pilot",
-            "text": "One manual workflow automated in tools you already use.",
+            "name": "One-task AI trial",
+            "text": "Pick one job your team does by hand every week. I automate just that in the tools you already use, so you see if it saves time.",
             "value": "2 to 6 weeks"
           },
           {

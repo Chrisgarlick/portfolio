@@ -46,7 +46,7 @@
         "lede": "Intake, onboarding, data extraction and reporting, automated inside the tools you already use. Where AI doesn't earn its place, I'll say so.",
         "actions": [
           {
-            "label": "Start an AI pilot",
+            "label": "Start a one-task AI trial",
             "url": "/start",
             "style": "primary"
           },
@@ -98,10 +98,10 @@
             "icon": "file-chart-column"
           },
           {
-            "number": "05 · Pilot",
-            "title": "One workflow,",
+            "number": "05 · One-task trial",
+            "title": "One task,",
             "subtitle": "*first*",
-            "text": "One manual workflow automated in tools you already use, in 2 to 6 weeks.",
+            "text": "Pick one job your team does by hand every week. I automate just that in the tools you already use, over 2 to 6 weeks, so you see if it saves time before going further.",
             "icon": "flask-conical"
           },
           {
@@ -121,11 +121,11 @@
         "stats": [
           {
             "value": "1",
-            "label": "Workflow per pilot, with a number to beat"
+            "label": "Task per trial, with a number to beat"
           },
           {
             "value": "2 to 6",
-            "label": "Weeks for a typical AI pilot, from scope to running"
+            "label": "Weeks for a typical one-task AI trial, from scope to running"
           },
           {
             "value": "0",
@@ -139,7 +139,7 @@
       "type": "kit-text-block",
       "data": {
         "eyebrow": "Where AI helps, and where it doesn't",
-        "title": "EVERY PILOT:\n*one workflow, a number to beat.*",
+        "title": "EVERY TRIAL:\n*one task, a number to beat.*",
         "heading_level": "2",
         "points": [
           {
@@ -170,11 +170,11 @@
           },
           {
             "question": "What if it gets something wrong?",
-            "answer": "A person checks the output before it's sent or saved, and the pilot measures how often it needs correcting."
+            "answer": "A person checks the output before it's sent or saved, and the trial measures how often it needs correcting."
           },
           {
             "question": "How much does it cost?",
-            "answer": "A pilot is priced in a proposal from a written scope, after a short call about the workflow you want to automate."
+            "answer": "A one-task AI trial is priced in a proposal from a written scope, after a short call about the task you want to automate."
           }
         ],
         "background": "tinted"
@@ -183,10 +183,10 @@
     {
       "type": "kit-cta",
       "data": {
-        "title": "START WITH\n*one workflow.*",
+        "title": "START WITH\n*one task.*",
         "heading_level": "2",
-        "lede": "A pilot is priced in a proposal from a written scope, after a short call about the workflow you want to automate.",
-        "action_label": "Start an AI pilot",
+        "lede": "A one-task AI trial: one job your team does by hand every week, automated in the tools you already use, to see if it saves time. I price it from a written scope after a short call.",
+        "action_label": "Start a one-task AI trial",
         "action_url": "/start",
         "secondary_label": "Read: AI client intake",
         "secondary_url": "/article/ai-client-intake-law-firms"

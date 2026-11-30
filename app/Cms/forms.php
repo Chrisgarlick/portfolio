@@ -120,8 +120,8 @@ return [
             'need' => [
                 'label' => 'Type of work',
                 'type' => 'choice',
-                'options' => ['A Laravel app or tool', 'A WordPress site', 'AI in my business', 'Fix what an audit found', 'Not sure yet'],
-                'rules' => ['required', 'in:A Laravel app or tool,A WordPress site,AI in my business,Fix what an audit found,Not sure yet'],
+                'options' => ['A Laravel app or tool', 'A WordPress site', 'A one-task AI trial', 'Fix what an audit found', 'Not sure yet'],
+                'rules' => ['required', 'in:A Laravel app or tool,A WordPress site,A one-task AI trial,Fix what an audit found,Not sure yet'],
             ],
             'details' => [
                 'label' => 'In a few lines',
