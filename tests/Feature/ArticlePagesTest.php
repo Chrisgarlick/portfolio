@@ -13,11 +13,17 @@ uses(RefreshDatabase::class);
 | layout between the kit home page's masthead and footer, its stored body in
 | kit's prose, with the next article as a green band; /article is a kit page
 | (database/content/pages/article.json) around the list of every published
-| article. The three new articles are drafts until Chris approves them.
+| article. The two newest articles are drafts until Chris approves them; the
+| WordPress takeover article was approved for 9 Dec 2026 (46bfefc).
 */
 
 beforeEach(function (): void {
     $this->artisan('site:install-content', ['--only' => ['services', 'pages', 'articles'], '--publish' => true])->assertSuccessful();
+    // These tests number and order the articles against the law firm one as the
+    // only published file article; the WordPress takeover article (published
+    // since 46bfefc) is set back to draft here and has its own test below,
+    // which installs it again.
+    Entry::query()->collection('article')->where('slug', 'taking-over-a-wordpress-site')->update(['status' => 'draft']);
 });
 
 it('renders an article as a kit page with its body, Article JSON-LD and canonical', function (): void {
@@ -92,7 +98,7 @@ it('keeps the old article template without a kit home page', function (): void {
         ->assertSee('Need help with this?');
 });
 
-it('leaves the three new articles as drafts, even with --publish', function (string $slug): void {
+it('leaves the two draft articles as drafts, even with --publish', function (string $slug): void {
     $entry = Entry::query()->collection('article')->where('slug', $slug)->firstOrFail();
 
     expect($entry->status)->toBe('draft')
@@ -102,8 +108,17 @@ it('leaves the three new articles as drafts, even with --publish', function (str
 })->with([
     'caching-pages-to-disk-laravel',
     'chrisgarlick-com-lcp-3-seconds-to-under-2',
-    'taking-over-a-wordpress-site',
 ]);
+
+it('publishes the WordPress takeover article, approved for 9 Dec 2026', function (): void {
+    $this->artisan('site:install-content', ['--only' => ['articles'], '--publish' => true])->assertSuccessful();
+    $entry = Entry::query()->collection('article')->where('slug', 'taking-over-a-wordpress-site')->firstOrFail();
+
+    expect($entry->status)->toBe('published')
+        ->and(json_encode($entry->value('body')))->not->toContain('Chris to');
+
+    $this->get('/article/taking-over-a-wordpress-site')->assertOk();
+});
 
 it('serves /article as a kit page: opener, the newest featured, every article listed, filters, CTA', function (): void {
     makeArticle('older-article', 'An older article', [
