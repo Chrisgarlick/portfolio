@@ -139,6 +139,42 @@ it('answers a brief with problems with the page, errors in words, and the answer
     Mail::assertNothingQueued();
 });
 
+it('offers the four pillars, in order, as kinds of work', function (): void {
+    $this->get('/start')
+        ->assertOk()
+        ->assertSeeInOrder([
+            'value="A Laravel app or tool"',
+            'value="A WordPress site"',
+            'value="AI in my business"',
+            'value="A one-task AI trial"',
+            'value="A care plan for my site"',
+            'value="Content and lead gen"',
+            'value="Fix what an audit found"',
+            'value="Not sure yet"',
+        ], false);
+});
+
+it('takes a brief for each new kind of work and refuses one it does not offer', function (): void {
+    Mail::fake();
+
+    foreach (['A care plan for my site', 'Content and lead gen'] as $need) {
+        $this->post('/start', startBrief(['need' => $need]))->assertRedirect('/start/thanks');
+    }
+
+    expect(FormSubmission::query()->where('form', 'start')->whereNull('rejected_for')->orderBy('id')->get()->pluck('data.need')->all())
+        ->toBe(['A care plan for my site', 'Content and lead gen']);
+
+    $this->postJson('/start', startBrief(['need' => 'A logo']))
+        ->assertStatus(422)
+        ->assertJsonValidationErrors(['need' => 'Pick one of the kinds of work listed.']);
+});
+
+it('keeps a new kind of work chosen when the brief comes back with errors', function (): void {
+    $this->post('/start', startBrief(['need' => 'A care plan for my site', 'email' => 'not-an-address']))
+        ->assertStatus(422)
+        ->assertSee('value="A care plan for my site" id="start-need-4"'."\n".'                    checked', false);
+});
+
 it('gives a script its errors as JSON and where to go on success', function (): void {
     Mail::fake();
 

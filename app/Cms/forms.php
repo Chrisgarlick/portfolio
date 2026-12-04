@@ -22,6 +22,22 @@ declare(strict_types=1);
 |
 */
 
+/*
+ * The kinds of work /start offers, in the four pillars' order: builds, AI,
+ * care plans, content, then fixing an audit and not sure. The `in:` rule is
+ * built from the same list so the two can't drift; no label may hold a comma.
+ */
+$startNeeds = [
+    'A Laravel app or tool',
+    'A WordPress site',
+    'AI in my business',
+    'A one-task AI trial',
+    'A care plan for my site',
+    'Content and lead gen',
+    'Fix what an audit found',
+    'Not sure yet',
+];
+
 return [
 
     'enquiry' => [
@@ -120,8 +136,8 @@ return [
             'need' => [
                 'label' => 'Type of work',
                 'type' => 'choice',
-                'options' => ['A Laravel app or tool', 'A WordPress site', 'AI in my business', 'A one-task AI trial', 'Fix what an audit found', 'Not sure yet'],
-                'rules' => ['required', 'in:A Laravel app or tool,A WordPress site,AI in my business,A one-task AI trial,Fix what an audit found,Not sure yet'],
+                'options' => $startNeeds,
+                'rules' => ['required', 'in:'.implode(',', $startNeeds)],
             ],
             'details' => [
                 'label' => 'In a few lines',
