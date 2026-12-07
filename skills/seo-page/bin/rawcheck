@@ -1,0 +1,188 @@
+#!/usr/bin/env python3
+"""The raw-HTML checks from stage 4, fetched as Googlebot without JavaScript.
+
+    rawcheck http://portfolio.test/services/care-plans --keyword "website care plan"
+    rawcheck https://chrisgarlick.com/services/care-plans --keyword "website care plan" --links-in
+
+Prints PASS, FAIL or LOOK for each check, and for every FAIL the line of HTML
+that proves it. It never changes anything. --links-in also greps
+database/content (run it from the portfolio root) for links to the page's
+path, and lists their anchors, so the 3 to 5 links in and their unique
+anchors can be checked before the page is live.
+
+The fallback when Kritano can't run; it's also the quick check after a deploy.
+"""
+import json
+import os
+import re
+import subprocess
+import sys
+import urllib.parse
+import urllib.request
+from html.parser import HTMLParser
+
+UA = "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)"
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers={"User-Agent": UA})
+    with urllib.request.urlopen(req, timeout=30) as r:
+        return r.status, r.geturl(), dict(r.headers), r.read().decode("utf-8", "replace")
+
+
+class Page(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.title, self.h1s, self.headings, self.links, self.ld = "", [], [], [], []
+        self.canonical, self.hreflang, self.robots = None, [], ""
+        self.paras, self.words, self.seen_h1 = [], 0, False
+        self._in, self._buf, self._href, self._skip = None, "", None, 0
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        if tag in ("script", "style", "noscript"):
+            if tag == "script" and a.get("type") == "application/ld+json":
+                self._in, self._buf = "ld", ""
+            else:
+                self._skip += 1
+            return
+        if tag == "link" and "canonical" in (a.get("rel") or "").split():
+            self.canonical = a.get("href")
+        if tag == "link" and a.get("hreflang"):
+            self.hreflang.append((a.get("hreflang"), a.get("href")))
+        if tag == "meta" and (a.get("name") or "").lower() == "robots":
+            self.robots = a.get("content") or ""
+        if tag in ("title", "h1", "h2", "h3", "p"):
+            self._in, self._buf = tag, ""
+        if tag == "a":
+            self._href, self._abuf = a.get("href"), ""
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style", "noscript"):
+            if self._in == "ld" and tag == "script":
+                self.ld.append(self._buf)
+                self._in = None
+            elif self._skip:
+                self._skip -= 1
+            return
+        if tag == self._in:
+            text = " ".join(self._buf.split())
+            if tag == "title":
+                self.title = text
+            elif tag == "h1":
+                self.h1s.append(text)
+                self.seen_h1 = True
+                self.headings.append(("h1", text))
+            elif tag in ("h2", "h3"):
+                self.headings.append((tag, text))
+            elif tag == "p" and self.seen_h1 and len(text.split()) >= 12:
+                self.paras.append(text)
+            self._in = None
+        if tag == "a" and self._href is not None:
+            self.links.append((self._href, " ".join(self._abuf.split())))
+            self._href = None
+
+    def handle_data(self, data):
+        if self._skip:
+            return
+        if self._in:
+            self._buf += data
+        if self._href is not None:
+            self._abuf += data
+        self.words += len(data.split())
+
+
+def line_of(html, needle):
+    for i, line in enumerate(html.splitlines(), 1):
+        if needle and needle in line:
+            return f"line {i}: {line.strip()[:200]}"
+    return "(not found in the HTML)"
+
+
+def main():
+    args = sys.argv[1:]
+    kw, links_in = None, "--links-in" in args
+    args = [x for x in args if x != "--links-in"]
+    if "--keyword" in args:
+        i = args.index("--keyword")
+        kw = args[i + 1].lower()
+        del args[i : i + 2]
+    if len(args) != 1:
+        sys.exit(__doc__)
+    url = args[0]
+    status, final, headers, html = fetch(url)
+    p = Page()
+    p.feed(html)
+    u = urllib.parse.urlparse(final)
+    origin = f"{u.scheme}://{u.netloc}"
+    out = []
+
+    def res(state, name, detail=""):
+        out.append(f"{state:4} {name}" + (f"\n       {detail}" if detail else ""))
+
+    res("PASS" if status == 200 else "FAIL", f"status {status}" + (f" (redirected to {final})" if final != url else ""))
+    xr = headers.get("X-Robots-Tag", "") + " " + p.robots
+    res("FAIL" if "noindex" in xr.lower() else "PASS", "indexable (no noindex in X-Robots-Tag or meta robots)", xr.strip())
+    # Content present without JavaScript
+    res("PASS" if p.h1s and p.words > 150 else "FAIL", f"content in the raw HTML: {len(p.h1s)} H1, {len([h for h in p.headings if h[0] == 'h2'])} H2, about {p.words} words")
+    res("PASS" if len(p.h1s) == 1 else "FAIL", f"exactly one H1: {p.h1s}", "" if len(p.h1s) == 1 else line_of(html, "<h1"))
+    t = p.title
+    res("PASS" if 0 < len(t) <= 60 else "FAIL", f"title under 60 characters ({len(t)}): {t}", "" if len(t) <= 60 else line_of(html, "<title"))
+    if kw:
+        res("PASS" if kw in t.lower() else "FAIL", f'keyword "{kw}" in the title')
+        res("PASS" if t.lower().startswith(kw) else "LOOK", "title starts with the keyword (post 1: keyword first)")
+        res("PASS" if p.h1s and kw in p.h1s[0].lower() else "LOOK", "keyword in the H1")
+    canon = p.canonical or ""
+    selfish = canon.rstrip("/") == final.rstrip("/") or urllib.parse.urlparse(canon).path.rstrip("/") == u.path.rstrip("/")
+    res("PASS" if canon and selfish else "FAIL", f"canonical points to itself: {canon or 'none'}", "" if selfish else line_of(html, 'rel="canonical"'))
+    if p.hreflang:
+        res("LOOK", f"hreflang: {p.hreflang} (each target must link back: fetch them)")
+    else:
+        res("PASS", "no hreflang (one language, nothing to pair)")
+    bad = []
+    types = []
+    for block in p.ld:
+        try:
+            data = json.loads(block)
+            items = data.get("@graph", [data]) if isinstance(data, dict) else data
+            types += [i.get("@type") for i in items if isinstance(i, dict)]
+        except ValueError as e:
+            bad.append(str(e))
+    res("FAIL" if bad or not p.ld else "PASS", f"structured data parses: {len(p.ld)} JSON-LD blocks, types {types}", "; ".join(bad))
+    # The answer passage: the first real paragraph (12+ words) after the H1
+    first = p.paras[0] if p.paras else ""
+    sentences = [s for s in re.split(r"(?<=[.!?])\s+", first) if s]
+    has_fact = bool(re.search(r"\d", first))
+    res("LOOK", f"answer passage (first paragraph, {len(sentences)} sentences, number or step: {'yes' if has_fact else 'no'}): {first[:300]}")
+    internal = [(h, a) for h, a in p.links if h and (h.startswith("/") or h.startswith(origin))]
+    res("LOOK", f"{len(internal)} internal links out (header and footer included)")
+    try:
+        _, _, _, sm = fetch(origin + "/sitemap.xml")
+        locs = re.findall(r"<loc>([^<]+)</loc>", sm)
+        if "<sitemapindex" in sm:  # an index: read each sitemap it lists
+            subs, locs = locs, []
+            for sub in subs:
+                locs += re.findall(r"<loc>([^<]+)</loc>", fetch(sub)[3])
+        insm = any(urllib.parse.urlparse(l).path.rstrip("/") == u.path.rstrip("/") for l in locs)
+        res("PASS" if insm else "FAIL", f"in the sitemap ({len(locs)} URLs in {origin}/sitemap.xml)")
+    except Exception as e:  # noqa: BLE001
+        res("LOOK", f"sitemap not fetched: {e}")
+    res("LOOK", "layout shift on a phone: Kritano --mobile (cls-poor, cls-needs-improvement) or the editor's phone look")
+
+    if links_in:
+        path = u.path.rstrip("/")
+        try:
+            hits = subprocess.run(["grep", "-rnoE", r"\[[^]]+\]\(" + re.escape(path) + r"[/#)]", "database/content"],
+                                  capture_output=True, text=True).stdout.strip().splitlines()
+        except OSError:
+            hits = []
+        anchors = [re.search(r"\[([^]]+)\]", h).group(1) for h in hits if re.search(r"\[([^]]+)\]", h)]
+        res("PASS" if len(hits) >= 3 else "FAIL", f"links in from the content sources: {len(hits)} (want 3 to 5)", "\n       ".join(hits))
+        res("LOOK", f"anchors in: {anchors}; each anchor must point only at this page (grep the anchor across database/content)")
+
+    print(f"rawcheck {final} (as Googlebot, no JavaScript)\n")
+    print("\n".join(out))
+
+
+if __name__ == "__main__":
+    main()

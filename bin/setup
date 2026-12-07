@@ -24,6 +24,19 @@ command -v docker >/dev/null 2>&1 || echo "bin/setup: note: bin/dev-db (the Post
 if [ node_modules/.package-lock.json -nt package-lock.json ]; then echo "node_modules is up to date"; else npm ci --no-audit --no-fund; fi
 if [ ! -f .env ]; then cp .env.example .env; php artisan key:generate --no-interaction; fi
 
+# The skills (seo-page): linked into Claude Code, so editing them here edits the skill.
+mkdir -p "$HOME/.claude/skills"
+for skill in skills/*/; do
+  name=$(basename "$skill")
+  if [ -L "$HOME/.claude/skills/$name" ] || [ ! -e "$HOME/.claude/skills/$name" ]; then
+    ln -sfn "$PWD/skills/$name" "$HOME/.claude/skills/$name"
+    echo "$name skill linked into ~/.claude/skills"
+  else
+    echo "~/.claude/skills/$name is a folder of its own, not a link here: left alone (move it aside to link it)"
+  fi
+done
+[ -d "$HOME/dev/chris/motion/tools/screenrec/node_modules/playwright-core" ] || echo "bin/setup: note: seo-page's bin/phone uses playwright-core from motion (run ~/dev/chris/motion/bin/setup)."
+
 if command -v herd >/dev/null 2>&1; then
   herd links 2>/dev/null | grep -q " $(pwd) " || herd link portfolio
   herd isolated 2>/dev/null | grep -q 'portfolio.test' || herd isolate 8.3

@@ -1,0 +1,107 @@
+#!/usr/bin/env python3
+"""Fetch Google's UK top 10 for one search through Serper, save it, and summarise it.
+
+    serp "website care plan" seo/website-care-plans/data
+    serp "website care plan" seo/website-care-plans/data --phrase "care plan"
+
+Saves <dir>/serp-<query-slug>-<date>.json (Serper's whole answer) and prints the
+top 10: position, domain, title, and whether the exact phrase (the query, or
+--phrase) is in the title, which is the winnability test. Also prints the
+answer box, People also ask, related searches and whether Serper returned an
+AI Overview (it usually doesn't: check by hand in a browser and say so).
+
+The key: $SERPER_API_KEY, else the SERPER_API_KEY line in ~/dev/chris/scout/.env.
+It is read, never printed. Every call spends one credit of Scout's Serper
+allowance (2,500 at signup, one-off; Scout's config budgets 2,400 of it), and
+Scout doesn't see these calls in its own count, so keep it to the 4 searches a
+page needs (the keyword and 3 variants).
+"""
+import datetime
+import json
+import os
+import re
+import sys
+import urllib.error
+import urllib.parse
+import urllib.request
+
+SCOUT_ENV = os.path.expanduser("~/dev/chris/scout/.env")
+
+
+def key():
+    k = os.environ.get("SERPER_API_KEY", "").strip()
+    if k:
+        return k
+    try:
+        with open(SCOUT_ENV) as f:
+            for line in f:
+                if line.startswith("SERPER_API_KEY="):
+                    return line.split("=", 1)[1].strip().strip('"').strip("'")
+    except OSError:
+        pass
+    sys.exit("serp: no SERPER_API_KEY (env or ~/dev/chris/scout/.env). Fall back to web search and say so in SERP.md.")
+
+
+def main():
+    args = sys.argv[1:]
+    phrase = None
+    if "--phrase" in args:
+        i = args.index("--phrase")
+        phrase = args[i + 1]
+        del args[i : i + 2]
+    if len(args) != 2:
+        sys.exit(__doc__)
+    query, outdir = args
+    phrase = (phrase or query).lower()
+
+    body = json.dumps({"q": query, "gl": "gb", "hl": "en", "num": 10}).encode()
+    req = urllib.request.Request(
+        "https://google.serper.dev/search",
+        data=body,
+        headers={"Content-Type": "application/json", "X-API-KEY": key()},
+    )
+    try:
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = json.load(resp)
+    except urllib.error.HTTPError as e:
+        msg = e.read(500).decode(errors="replace")
+        sys.exit(f"serp: Serper answered {e.code}: {msg} (credits used up? fall back to web search)")
+
+    today = datetime.date.today().isoformat()
+    data["_fetched"] = today
+    data["_query"] = query
+    os.makedirs(outdir, exist_ok=True)
+    slug = re.sub(r"[^a-z0-9]+", "-", query.lower()).strip("-")
+    path = os.path.join(outdir, f"serp-{slug}-{today}.json")
+    with open(path, "w") as f:
+        json.dump(data, f, indent=2)
+        f.write("\n")
+
+    print(f'"{query}" (google.co.uk via Serper, {today}) saved to {path}\n')
+    print("pos | in title | domain | title")
+    hits = 0
+    for r in data.get("organic", [])[:10]:
+        title = r.get("title", "")
+        inside = phrase in title.lower()
+        hits += inside
+        domain = urllib.parse.urlparse(r.get("link", "")).netloc.replace("www.", "")
+        print(f'{r.get("position", "?"):>3} | {"yes" if inside else "no ":>8} | {domain} | {title}')
+    print(f'\nExact phrase "{phrase}" in {hits} of {min(10, len(data.get("organic", [])))} titles.')
+    if data.get("answerBox"):
+        ab = data["answerBox"]
+        print(f'Answer box: {ab.get("title", "")} ({ab.get("link", "")})')
+    if data.get("aiOverview"):
+        print("AI Overview: returned by Serper (see the JSON)")
+    else:
+        print("AI Overview: not in Serper's answer; check by hand in a browser before saying there is none")
+    for q in data.get("peopleAlsoAsk", []):
+        print(f'People also ask: {q.get("question")}')
+    rel = [r.get("query") for r in data.get("relatedSearches", [])]
+    if rel:
+        print("Related searches: " + "; ".join(rel))
+    if data.get("credits") is not None:
+        print(f'Credits this call: {data["credits"]}')
+
+
+if __name__ == "__main__":
+    main()

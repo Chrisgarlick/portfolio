@@ -1,0 +1,60 @@
+#!/usr/bin/env node
+// A full-page screenshot of a URL as a phone (390x844, 2x, touch, a phone's user agent), for the editor.
+//
+//   phone https://chrisgarlick.com/services/care-plans seo/care-plans/review/phone-round1.png
+//
+// Uses playwright-core from motion's screenrec (~/dev/chris/motion/tools/screenrec, which motion's
+// bin/setup installs) and Playwright's own Chromium. Headless Chrome's --window-size can't do this:
+// Chrome won't make a window narrower than about 500px, so the page lays out wider and is cropped,
+// which looks like text running off the side when it doesn't on a real phone.
+// Also prints any horizontal overflow (an element wider than the screen), which a real phone shows.
+import { createRequire } from "node:module";
+import path from "node:path";
+import os from "node:os";
+const require = createRequire(import.meta.url);
+let chromium;
+try {
+  ({ chromium } = require(path.join(os.homedir(), "dev/chris/motion/tools/screenrec/node_modules/playwright-core")));
+} catch {
+  console.error("phone: needs playwright-core from ~/dev/chris/motion/tools/screenrec (run motion's bin/setup)");
+  process.exit(1);
+}
+const [url, out] = process.argv.slice(2);
+if (!url || !out) {
+  console.error("usage: phone <url> <out.png>");
+  process.exit(1);
+}
+(async () => {
+  const browser = await chromium.launch();
+  const page = await browser.newPage({
+    viewport: { width: 390, height: 844 },
+    deviceScaleFactor: 2,
+    isMobile: true,
+    hasTouch: true,
+    userAgent:
+      "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1",
+  });
+  await page.goto(url, { waitUntil: "networkidle", timeout: 30000 });
+  // Only what a person can actually scroll to sideways: the page wider than the screen. Elements
+  // clipped inside their own scroller (a carousel, an off-canvas menu) don't count; look for those
+  // in the screenshot instead.
+  const overflow = await page.evaluate(() => {
+    const w = document.documentElement.clientWidth;
+    if (document.documentElement.scrollWidth <= w + 1) return [];
+    const clipped = (el) => {
+      for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) {
+        const o = getComputedStyle(p).overflowX;
+        if (o !== "visible") return true;
+      }
+      return false;
+    };
+    return [...document.querySelectorAll("body *")]
+      .filter((el) => el.getBoundingClientRect().right > w + 1 && !clipped(el) && getComputedStyle(el).position !== "fixed")
+      .slice(0, 10)
+      .map((el) => el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).join(".") : ""));
+  });
+  await page.screenshot({ path: out, fullPage: true });
+  await browser.close();
+  console.log(`saved ${out}`);
+  console.log(overflow.length ? `the page scrolls sideways; wider than the screen: ${overflow.join(", ")}` : "the page does not scroll sideways");
+})();
