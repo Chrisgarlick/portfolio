@@ -1,0 +1,100 @@
+{
+  "searchParameters": {
+    "q": "inherited a wordpress website",
+    "gl": "gb",
+    "hl": "en",
+    "type": "search",
+    "num": 10,
+    "engine": "google"
+  },
+  "organic": [
+    {
+      "title": "Inherited a WP site, now what? : r/Wordpress",
+      "link": "https://www.reddit.com/r/Wordpress/comments/kcje3f/inherited_a_wp_site_now_what/",
+      "displayedLink": "https://www.reddit.com \u203a r \u203a ... \u203a inherited_a_wp_site_now_what",
+      "snippet": "Make a copy of every website and run a copy from your computer. You can purchase All in One WP Migration and use it. It's very easy and works ...",
+      "sitelinks": [
+        {
+          "title": "Inherited a Website : r/webdev - Redditr/webdev\u00b73 comments\u00b73y",
+          "link": "https://www.reddit.com/r/webdev/comments/15vo606/inherited_a_website/"
+        },
+        {
+          "title": "What do you check first when you inherit a WordPress site you've never seen? : r/webdevr/webdev\u00b770+ comments\u00b73mo",
+          "link": "https://www.reddit.com/r/webdev/comments/1vzrenr/what_do_you_check_first_when_you_inherit_a/"
+        }
+      ],
+      "position": 1
+    },
+    {
+      "title": "What do you check first when you inherit a WordPress site you've never seen?",
+      "link": "https://www.reddit.com/r/webdev/comments/1vzrenr/what_do_you_check_first_when_you_inherit_a/",
+      "displayedLink": "https://www.reddit.com \u203a r \u203a ... \u203a what_do_you_check_first_whe...",
+      "position": 2
+    },
+    {
+      "title": "How can I convert my old website to Wordpress easily?",
+      "link": "https://www.quora.com/How-can-I-convert-my-old-website-to-Wordpress-easily",
+      "displayedLink": "https://www.quora.com \u203a How-can-I-convert-my-old-we...",
+      "position": 3
+    },
+    {
+      "title": "After creating a WordPress website, how do I hand it over to our client?",
+      "link": "https://www.quora.com/After-creating-a-WordPress-website-how-do-I-hand-it-over-to-our-client",
+      "displayedLink": "https://www.quora.com \u203a After-creating-a-WordPress-...",
+      "position": 4
+    },
+    {
+      "title": "Hello, I have inherited a word press site. I would like to create a new word press site, and then",
+      "link": "https://www.facebook.com/groups/wpbeginnershelp/posts/24956410173975963/",
+      "displayedLink": "https://www.facebook.com \u203a groups \u203a ... \u203a 24956410173975963",
+      "snippet": "Hello, I have inherited a word press site. I would like to create a new word press site, and then replace the old one. Is there a way to do this without ...",
+      "position": 5
+    },
+    {
+      "title": "Making sense of a WordPress site you've inherited",
+      "link": "https://www.awesometechtraining.com/making-sense-of-a-wordpress-site-youve-inherited",
+      "displayedLink": "https://www.awesometechtraining.com \u203a making-sense-of-a-wordpress...",
+      "snippet": "Taken over a WordPress site you didn't build? A one hour webinar on what it's made of, what the plugins do and what's safe to change. Live or on demand, ...",
+      "position": 6
+    },
+    {
+      "title": "What Should Happen When You Inherit a WordPress Site (and Why)?",
+      "link": "https://wpmudev.com/blog/inheriting-a-wordpress-site/",
+      "displayedLink": "https://wpmudev.com \u203a blog \u203a inheriting-a-wordpress-site",
+      "snippet": "15 Steps You Need to Do When You Inherit a WordPress Site \u00b7 1. Get the Scoop \u00b7 2. Collect Brand Materials \u00b7 3. Gain Access to Everything \u00b7 4.",
+      "date": "3 Jan 2018",
+      "position": 7
+    },
+    {
+      "title": "I've Inherited a WordPress Website-Now What? - San Antonio Web Design",
+      "link": "https://askkori.com/wordpress-wednesday/ive-inherited-wordpress-website-now/",
+      "displayedLink": "https://askkori.com \u203a wordpress-wednesday \u203a ive-inherited-wordpress-web...",
+      "snippet": "In this video Kori talks about what to look out for and what to do whenever you have inherited a WordPress Website.",
+      "date": "15 Feb 2018",
+      "position": 8
+    },
+    {
+      "title": "Inherited a WordPress website? 10 things to do right now - Outerbridge",
+      "link": "https://outerbridge.co.uk/inherited-a-wordpress-website-10-things-to-do/",
+      "displayedLink": "https://outerbridge.co.uk \u203a inherited-a-wordpress-websi...",
+      "snippet": "Inherited a WordPress website? Find out how to start, what to do next, what the priorities are, plus how to get help and WordPress training if you need it.",
+      "position": 9
+    },
+    {
+      "title": "Inheriting a WordPress Website: Domain Name and Hosting",
+      "link": "https://www.youtube.com/watch?v=NwGVb2xWm2U",
+      "displayedLink": "https://www.youtube.com \u203a watch",
+      "snippet": "Are you working on a #WordPress website that you inherited from another developer? Here's a quick checklist to get started with confidence.",
+      "sitelinks": [
+        {
+          "title": "10:00",
+          "link": "https://www.youtube.com/watch?v=NwGVb2xWm2U&t=1"
+        }
+      ],
+      "position": 10
+    }
+  ],
+  "credits": 1,
+  "_fetched": "2026-12-08",
+  "_query": "inherited a wordpress website"
+}

@@ -1,0 +1,95 @@
+{
+  "searchParameters": {
+    "q": "inherited wordpress site checklist",
+    "gl": "gb",
+    "hl": "en",
+    "type": "search",
+    "num": 10,
+    "engine": "google"
+  },
+  "organic": [
+    {
+      "title": "A complete WordPress checklist for taking over a site you didn't build",
+      "link": "https://www.awesometechtraining.com/blog/the-complete-wordpress-site-takeover-checklist-your-essential-guide-to-inheriting-an-existing-website",
+      "displayedLink": "https://www.awesometechtraining.com \u203a blog \u203a the-complete-wordpress-site...",
+      "snippet": "Taken over a WordPress site someone else built? What to check first: access, hosting, domain, backups, plugins and security.",
+      "date": "19 Feb 2025",
+      "position": 1
+    },
+    {
+      "title": "Inherited a WordPress Site? A Takeover Checklist - Frame The Pixel",
+      "link": "https://framethepixel.com/blog/wordpress-site-takeover-checklist",
+      "displayedLink": "https://framethepixel.com \u203a blog \u203a wordpress-site-takeover-che...",
+      "snippet": "A practical checklist for taking over a WordPress site from a previous developer or agency: what to secure on day one, what to audit in week ...",
+      "date": "9 Oct 2026",
+      "position": 2
+    },
+    {
+      "title": "What to Check When You Inherit a WordPress Site - Amir Iqbal",
+      "link": "https://amiriqbalmcs.com/blog/inherit-wordpress-site-checklist/",
+      "displayedLink": "https://amiriqbalmcs.com \u203a blog \u203a inherit-wordpress-site-chec...",
+      "snippet": "Short answer: check who still has access, whether anything is updated, whether backups exist, and whether the code has been modified.",
+      "date": "3 Oct 2026",
+      "position": 3
+    },
+    {
+      "title": "You just inherited the company website. A first-week checklist for the person now holding it",
+      "link": "https://dev.to/wbcomdesigns/you-just-inherited-the-company-website-a-first-week-checklist-for-the-person-now-holding-it-236k",
+      "displayedLink": "https://dev.to \u203a wbcomdesigns \u203a you-just-inherited-the-comp...",
+      "snippet": "The seven things to track down, in this order \u00b7 1. The domain. \u00b7 2. The email that receives password resets. \u00b7 3. The hosting account. \u00b7 4. An admin ...",
+      "date": "6 days ago",
+      "position": 4
+    },
+    {
+      "title": "Inheriting A WordPress Site - A 17 Point Checklist",
+      "link": "https://medium.com/wp-hacked-help/inheriting-a-wordpress-site-a-17-point-checklist-2125bdf351a3",
+      "displayedLink": "https://medium.com \u203a wp-hacked-help \u203a inheriting-a-wordpress-site...",
+      "snippet": "What you need is a checklist of all the things you've got to do, once you inherit a website. Following these steps will simply make wordpress ...",
+      "position": 5
+    },
+    {
+      "title": "11 Things You Should Do When Inheriting a WordPress Site",
+      "link": "https://www.wpbeginner.com/wp-tutorials/10-things-you-should-do-when-inheriting-a-wordpress-site/",
+      "displayedLink": "https://www.wpbeginner.com \u203a wp-tutorials \u203a 10-things-you-should-do-whe...",
+      "snippet": "Update all the passwords \u00b7 Change admin email address \u00b7 Take notes when inheriting a website \u00b7 Backup your website \u00b7 Edit user roles in WordPress.",
+      "date": "3 Feb 2026",
+      "position": 6
+    },
+    {
+      "title": "What do you check first when you inherit a WordPress site you've never seen? : r/webdev",
+      "link": "https://www.reddit.com/r/webdev/comments/1vzrenr/what_do_you_check_first_when_you_inherit_a/",
+      "displayedLink": "https://www.reddit.com \u203a r \u203a ... \u203a what_do_you_check_first_whe...",
+      "snippet": "Mine, roughly in order: is there any version control at all, or is production the only copy. What's in mu-plugins and in the theme's functions.",
+      "sitelinks": [
+        {
+          "title": "My 7 point checklist for keeping WordPress sites healthy long term - Redditr/Wordpress\u00b730+ comments\u00b71y",
+          "link": "https://www.reddit.com/r/Wordpress/comments/1p7g480/my_7_point_checklist_for_keeping_wordpress_sites/"
+        },
+        {
+          "title": "My Website Launch Checklist Before Every WordPress Site Goes Live - Redditr/Wordpress\u00b710+ comments\u00b74mo",
+          "link": "https://www.reddit.com/r/Wordpress/comments/1uxcbwv/my_website_launch_checklist_before_every/"
+        }
+      ],
+      "position": 7
+    },
+    {
+      "title": "WordPress Website Handover Checklist: What to Transfer",
+      "link": "https://thrivewp.com/wordpress-website-handover-checklist/",
+      "displayedLink": "https://thrivewp.com \u203a wordpress-website-handover-...",
+      "snippet": "1. Domain name and DNS control \u00b7 2. Hosting, CDN and server access \u00b7 4. Theme, plugin and software licences \u00b7 5. Analytics, search and marketing ...",
+      "date": "28 Sept 2026",
+      "position": 8
+    },
+    {
+      "title": "Navigating Your Newly Inherited WordPress Site: A Pro's Guide to Seamless Management",
+      "link": "https://www.mouritech.com/it-technical-articles/navigating-your-newly-inherited-wordpress-site-a-pros-guide-to-seamless-management/",
+      "displayedLink": "https://www.mouritech.com \u203a it-technical-articles \u203a navigating-your-newly-inher...",
+      "snippet": "Create a checklist for regular tasks: \u2013 Weekly: Check for updates and backup the site. \u2013 Monthly: Review security logs and perform SEO ...",
+      "date": "22 Aug 2024",
+      "position": 9
+    }
+  ],
+  "credits": 1,
+  "_fetched": "2026-12-08",
+  "_query": "inherited wordpress site checklist"
+}

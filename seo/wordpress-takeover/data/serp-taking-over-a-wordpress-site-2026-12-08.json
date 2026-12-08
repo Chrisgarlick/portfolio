@@ -1,0 +1,69 @@
+{
+  "searchParameters": {
+    "q": "taking over a wordpress site",
+    "gl": "gb",
+    "hl": "en",
+    "type": "search",
+    "num": 10,
+    "engine": "google"
+  },
+  "organic": [
+    {
+      "title": "How to Copy a WordPress Site from One Domain to Another | Blog Article",
+      "link": "https://www.sharpinnovations.com/blog/how-to-copy-wordpress-site-to-another-domain/",
+      "displayedLink": "https://www.sharpinnovations.com \u203a blog \u203a how-to-copy-wordpress-site-...",
+      "snippet": "You will need to modify every instance of the old site URL or address everywhere it exists in the database. The database stores all the content ...",
+      "date": "26 Jul 2021",
+      "position": 1
+    },
+    {
+      "title": "How to Migrate Your WordPress Site (Without Hurting Your SEO)",
+      "link": "https://managewp.com/migrate-wordpress-site/",
+      "displayedLink": "https://managewp.com \u203a migrate-wordpress-site",
+      "snippet": "Step 1: Install the Duplicator plugin \u00b7 Step 2: Set up permanent 301 redirects \u00b7 Step 3: Update all of your links \u00b7 Step 4: Notify Google about the ...",
+      "date": "15 Jun 2021",
+      "position": 2
+    },
+    {
+      "title": "How to build a new WordPress site while the old site is live",
+      "link": "https://www.futurestatemedia.com/en/how-to-build-a-new-wordpress-site-while-the-old-site-is-live/",
+      "displayedLink": "https://www.futurestatemedia.com \u203a en \u203a how-to-build-a-new-wordpres...",
+      "snippet": "Option 1 \u2013 Install new WordPress site on a Subdirectory of your existing domain \u00b7 Option 2 \u2013 Install new WordPress site on a Subdomain of your ...",
+      "date": "3 Nov 2020",
+      "position": 3
+    },
+    {
+      "title": "The Easiest Way to Migrate a WordPress Site",
+      "link": "https://wpappstore.com/blog/migrate-wordpress-site/",
+      "displayedLink": "https://wpappstore.com \u203a blog \u203a migrate-wordpress-site",
+      "snippet": "Migrate WordPress sites with ease with WP Migrate DB Pro. Migrate your WordPress database, media files, and theme and plugins files.",
+      "date": "4 Dec 2018",
+      "position": 4
+    },
+    {
+      "title": "How To Move Large WordPress Website In Minutes | Best Tutorial on YouTube",
+      "link": "https://www.youtube.com/watch?v=aMOUvA4Nwuk",
+      "displayedLink": "https://www.youtube.com \u203a watch",
+      "snippet": "How to MANUALLY Migrate Your Wordpress Site (still works in 2026). Josh Hall \u00b7 576K views ; WordPress Changes Not Showing? Here's How to Fix It!",
+      "position": 5
+    },
+    {
+      "title": "How to Migrate a WordPress Site to a New Host or Domain",
+      "link": "https://blog.hubspot.com/website/how-to-migrate-wordpress-site",
+      "displayedLink": "https://blog.hubspot.com \u203a website \u203a how-to-migrate-wordpress-site",
+      "snippet": "Back up your website files. Create a database for your new domain. Upload backup files to the new database. Redirect your old site to your new ...",
+      "date": "1 May 2025",
+      "position": 6
+    },
+    {
+      "title": "Migrate a WordPress Site in 5 Simple Steps",
+      "link": "https://www.educba.com/migrate-a-wordpress-site/",
+      "displayedLink": "https://www.educba.com \u203a migrate-a-wordpress-site",
+      "snippet": "The steps to migrate a WordPress site are: 1. Backup website files and database 2.Create a new SQL database and import the old database\u2026",
+      "position": 7
+    }
+  ],
+  "credits": 1,
+  "_fetched": "2026-12-08",
+  "_query": "taking over a wordpress site"
+}
