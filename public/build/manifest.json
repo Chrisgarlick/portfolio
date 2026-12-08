@@ -12,7 +12,7 @@
     "src": "kit-blocks/kit/fonts/instrument-sans-latin.woff2"
   },
   "resources/css/app.css": {
-    "file": "assets/app-FMtxbFbS.css",
+    "file": "assets/app-84zd7FCs.css",
     "name": "app",
     "names": [
       "app.css"
@@ -26,7 +26,7 @@
     ]
   },
   "resources/css/kit-site.css": {
-    "file": "assets/kit-site-DJBbTcNA.css",
+    "file": "assets/kit-site-DhjYXpfk.css",
     "name": "kit-site",
     "names": [
       "kit-site.css"
@@ -53,7 +53,7 @@
     "isEntry": true
   },
   "resources/css/kit-theme-nightfolio.css": {
-    "file": "assets/kit-theme-nightfolio-CLcxHZHh.css",
+    "file": "assets/kit-theme-nightfolio-CkKjPgMT.css",
     "name": "kit-theme-nightfolio",
     "names": [
       "kit-theme-nightfolio.css"
@@ -92,7 +92,7 @@
     "src": "resources/fonts/jetbrains-mono-latin-wght-normal.woff2"
   },
   "resources/js/app.js": {
-    "file": "assets/app-BTCtOXxW.js",
+    "file": "assets/app-0oMXxlpM.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
