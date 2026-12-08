@@ -1,0 +1,22 @@
+# Articles install-content.sh publishes (one slug per line). Leave a slug out to keep it a draft.
+5-ai-tools-tradespeople-2026
+51-of-code-on-github-is-ai-generated-that-should-worry-you
+agency-workflows-automate-first
+ai-adoption-disappointment-why-companies-fail
+ai-client-intake-law-firms
+ai-client-onboarding-accountancy-uk
+ai-consultant-vs-agency-uk
+ai-data-extraction-uk-guide
+ai-implementation-cost-uk
+ai-proposal-pack-freelancers
+ai-reporting-automation-agencies
+ai-vs-hiring-accountancy
+automate-client-intake-without-custom-software
+how-to-choose-an-llm-for-business-use-uk-2026
+replacing-manual-data-entry-with-ai-agents
+solo-operator-ai-stack
+the-ai-implementation-playbook-for-service-businesses
+what-ai-implementation-means-law-firm
+what-is-rag-retrieval-augmented-generation-explained-uk-edition
+why-79-of-enterprises-are-failing-at-ai-adoption
+zapier-vs-custom-ai
