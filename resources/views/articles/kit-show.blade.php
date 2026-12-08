@@ -67,10 +67,12 @@
         </div>
 
         @if ($article->value('featured_image'))
-            @include('kit-blocks::figure', ['data' => [
+            {{-- The featured image sits near the top, often the largest thing on
+                 the first screen, so it loads at once rather than lazily. --}}
+            {!! str_replace(' loading="lazy"', ' fetchpriority="high"', view('kit-blocks::figure', ['data' => [
                 'image' => $article->value('featured_image'),
                 'tone' => 'dark',
-            ]])
+            ]])->render()) !!}
         @endif
 
         @if ($body !== '')

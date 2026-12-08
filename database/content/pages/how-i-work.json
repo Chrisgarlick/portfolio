@@ -81,6 +81,8 @@
         "title": "WHAT'S WRONG,\n*agreed first.*",
         "heading_level": "3",
         "body": "I audit what you have with Kritano, then map the pages, flows and data on a board you can comment on.",
+        "link_label": "My first-hour checklist",
+        "link_url": "/article/taking-over-a-wordpress-site",
         "media": "image",
         "image": {
           "file": "media/kritano-audit-example.png",

@@ -181,6 +181,15 @@ it('sets article titles the way the design does', function (): void {
         ->and(ArticleProse::displayTitle('No colon here', true))->toBe('NO COLON HERE');
 });
 
+it('gives an article image from public/ its width and height, and lazy-loads it', function (): void {
+    $html = ArticleProse::html('<p><img src="/images/articles/taking-over-a-wordpress-site/first-hour-checklist.webp" alt="The checklist"></p><p><img src="https://example.com/x.png" alt="Elsewhere"></p>');
+
+    expect($html)->toContain('width="1440" height="2136"')
+        ->and($html)->toContain('srcset="/images/articles/taking-over-a-wordpress-site/first-hour-checklist-720w.webp 720w, /images/articles/taking-over-a-wordpress-site/first-hour-checklist.webp 1440w"')
+        ->and($html)->toContain('loading="lazy"')
+        ->and(substr_count($html, 'width="'))->toBe(1);
+});
+
 it('puts the answer passage under the title, in place of the excerpt, in the raw HTML', function (): void {
     $this->artisan('site:install-content', ['--only' => ['articles'], '--publish' => true, '--slug' => ['zapier-vs-custom-ai']])->assertSuccessful();
     $article = Entry::query()->collection('article')->where('slug', 'zapier-vs-custom-ai')->firstOrFail();
@@ -206,5 +215,5 @@ it('installs every article brought over from the live site, each with an answer 
 
     expect($published)->toHaveCount(22) // the 21 live articles and the WordPress takeover article
         ->and($published->filter(fn (Entry $entry): bool => trim((string) $entry->value('answer')) === '')->pluck('slug')->all())
-        ->toBe(['taking-over-a-wordpress-site']);
+        ->toBe([]);
 });

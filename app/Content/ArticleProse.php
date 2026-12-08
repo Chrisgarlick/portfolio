@@ -102,6 +102,7 @@ final class ArticleProse
                 if (! $img->hasAttribute('loading')) {
                     $img->setAttribute('loading', 'lazy');
                 }
+                self::addSize($img);
             }
         }
 
@@ -187,6 +188,38 @@ final class ArticleProse
         }
 
         return ($upper ? mb_strtoupper($parts[0]) : $parts[0]).':'.($break ? "\n" : ' ').'*'.$parts[1].'*';
+    }
+
+    /**
+     * Width and height for an image served from public/ (an article's own
+     * figures, /images/articles/<slug>/...), read from the file when the
+     * markdown didn't give them, so the browser keeps its space before it
+     * loads and nothing shifts.
+     */
+    private static function addSize(DOMElement $img): void
+    {
+        $src = $img->getAttribute('src');
+
+        if ($img->hasAttribute('width') || ! str_starts_with($src, '/') || str_starts_with($src, '//') || str_contains($src, '..')) {
+            return;
+        }
+
+        $path = public_path(ltrim((string) parse_url($src, PHP_URL_PATH), '/'));
+        $size = is_file($path) ? @getimagesize($path) : false;
+
+        if ($size !== false && $size[0] > 0 && $size[1] > 0) {
+            $img->setAttribute('width', (string) $size[0]);
+            $img->setAttribute('height', (string) $size[1]);
+
+            // A smaller copy beside it (name-720w.ext) makes a srcset, so a
+            // phone doesn't download the full-width file.
+            $small = (string) preg_replace('/(\.[a-z0-9]+)$/i', '-720w$1', $path);
+            if ($small !== $path && is_file($small) && ! $img->hasAttribute('srcset')) {
+                $url = (string) preg_replace('/(\.[a-z0-9]+)$/i', '-720w$1', (string) parse_url($src, PHP_URL_PATH));
+                $img->setAttribute('srcset', $url.' 720w, '.$src.' '.$size[0].'w');
+                $img->setAttribute('sizes', '(min-width: 760px) 720px, 100vw');
+            }
+        }
     }
 
     private static function addClass(DOMElement $node, string $class): void

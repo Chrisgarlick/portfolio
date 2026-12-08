@@ -122,7 +122,9 @@
             "title": "Rescues,",
             "subtitle": "*stabilised first*",
             "text": "A site that broke, or that nobody dares update: stabilised, then fixed.",
-            "icon": "life-buoy"
+            "icon": "life-buoy",
+            "link_label": "Inherited site checklist",
+            "link_url": "/article/taking-over-a-wordpress-site"
           },
           {
             "number": "06 · Care",
