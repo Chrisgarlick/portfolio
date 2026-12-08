@@ -173,7 +173,7 @@ return [
         'start' => ['path' => '/start'],
         'thanks' => ['path' => '/start/thanks'],
 
-        'ai-implementation' => ['path' => '/services/ai-implementation', 'section' => 'services', 'faq' => 'ai-implementation'],
+        'ai-implementation' => ['path' => '/services/ai-implementation', 'section' => 'services'],
         'workflow-automation' => ['path' => '/services/workflow-automation', 'section' => 'services', 'service' => 'workflow'],
         'ai-agents' => ['path' => '/services/ai-agents', 'section' => 'services', 'service' => 'agents'],
         'data-extraction' => ['path' => '/services/data-extraction', 'section' => 'services', 'service' => 'data'],
@@ -224,13 +224,6 @@ return [
     */
 
     'faqs' => [
-        'ai-implementation' => [
-            ['How long does an AI implementation project take?', 'Most builds run two to six weeks of focused work, with another two weeks of measure-and-iterate after go-live. The audit and scoping happen in week one. The actual build typically takes one to four weeks depending on integrations and scope.'],
-            ['What does AI implementation cost?', 'Engagements start at £500 for a focused fix to a single bottleneck. Workflow automation builds with one or two integrations typically land between £2,000 and £8,000. Larger agent systems, custom integrations and ongoing retainers are quoted per project after scoping. Pricing is fixed before the build starts.'],
-            ['Do I need existing technical infrastructure?', 'No. Most builds work with the systems you already use: Google Workspace or Microsoft 365, your CRM (Clio, HubSpot, Notion, Airtable, whatever), your accounting tool, your inbox. The point is to slot into how you already work, not to force a migration.'],
-            ['What if I don\'t know which workflow to automate first?', 'Run the free site audit and tell me which manual task is eating your week — we\'ll talk it through on a 30-minute call. The first build is always the one with the clearest ROI, and the audit\'s job is to surface that.'],
-            ['Do you work with non-UK businesses?', 'Yes, but the bias is UK. Time-zone overlap matters when you\'re working with one person. Most clients are in the UK; some are in EU and US East Coast.'],
-        ],
         'ai-engineering' => [
             ['Is AI engineering different from AI implementation?', 'AI implementation is the outcome: scope, build, deliver a working system that replaces manual work. AI engineering is the craft you bring to that project beyond writing prompts. Choosing models, designing retrieval, evaluating outputs, instrumenting failure modes. The two travel together. You cannot have a reliable implementation without the engineering depth.'],
             ['Why do most of your builds use Claude rather than GPT or open-source models?', 'Claude Sonnet currently leads on the kind of work most clients need: nuanced reasoning over real documents, reliable tool use, instruction-following without rambling. GPT is competitive on a few specific tasks, like very long-context exact match. Open-weight models are gaining fast but mostly have not caught up on tool use and structured output yet. Model choice gets revisited at scoping every project. If a different model wins on cost or quality for your workload, that is what gets built.'],
