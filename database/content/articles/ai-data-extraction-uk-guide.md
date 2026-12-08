@@ -12,7 +12,7 @@ Most of the bottleneck in a UK service business isn't the work itself. It's the 
 
 Someone is doing this by hand. Probably an associate, a bookkeeper, or a junior PM. Probably for hours a week. Probably with mistakes that get caught further down the workflow when it's already a problem.
 
-[AI data extraction](/services/data-extraction) is the part of AI implementation that fixes this. Not the part that writes marketing copy. Not the part that drafts board reports. The part that reads a document, pulls out the fields you actually care about, validates them, and writes them into your systems.
+[AI data extraction](/services/ai) is the part of AI implementation that fixes this. Not the part that writes marketing copy. Not the part that drafts board reports. The part that reads a document, pulls out the fields you actually care about, validates them, and writes them into your systems.
 
 This guide covers what AI extraction actually is, where it beats traditional OCR, the four document types most UK businesses extract from, the stack underneath, what accuracy to expect, when to build vs buy, what it costs, and the implementation pitfalls that catch most teams off-guard. If you'd rather skim, the data extraction service page summarises the offering in 60 seconds, and the industries directory maps it to specific sectors.
 
@@ -41,7 +41,7 @@ OCR converts pixels to text. It tells you what characters are on the page. AI ex
 - You only need the text dump, not structured fields
 - Documents are highly standardised (every form is the exact same layout)
 - Volume is enormous and cost per page matters above accuracy
-- You're building search infrastructure rather than extracting specific data points
+- You're [building search infrastructure](/article/what-is-rag-retrieval-augmented-generation-explained-uk-edition) rather than extracting specific data points
 
 **The hybrid pattern works best in practice.** Use a fast OCR layer (AWS Textract, Google Document AI, Tesseract for self-hosted) to convert the document to text plus layout metadata. Then hand the OCR output to an LLM with a clear schema, asking it to populate the fields. This combines OCR's speed and cost-efficiency with the LLM's ability to handle ambiguity and variation.
 
@@ -53,13 +53,13 @@ Across the engagements I've scoped, the same four document types come up again a
 
 UK accountancy practices, bookkeeping firms, and finance teams burn hours every month parsing bank statements from clients who export PDFs from HSBC, Lloyds, Barclays, Starling, Monzo, Tide, Revolut Business, and every other UK bank. Each statement format is slightly different. Some have running balances on every row, some don't. Some itemise card transactions inline, some batch them. Some include FX detail, some hide it.
 
-What gets extracted: transaction date, posting date, description, debit/credit amount, balance, transaction type, counterparty. What it feeds: Xero, QuickBooks, Sage, FreeAgent (via their bank feed API or a CSV import). The win: a month's worth of statement parsing dropping from a day per client to under an hour. The [AI for UK accountants](/industries/ai-for-accountancy-firms) page covers the full set of practice-level use cases this slots into.
+What gets extracted: transaction date, posting date, description, debit/credit amount, balance, transaction type, counterparty. What it feeds: Xero, QuickBooks, Sage, FreeAgent (via their bank feed API or a CSV import). The win: a month's worth of statement parsing dropping from a day per client to under an hour. The [AI for UK accountants](/article/ai-client-onboarding-accountancy-uk) page covers the full set of practice-level use cases this slots into.
 
 ### Contracts
 
 UK solicitors, conveyancers, and commercial firms have document-heavy workloads where the same fields need pulling out of every contract for the matter file. Parties, dates, governing law, jurisdiction, key obligations, payment terms, termination clauses, renewal conditions.
 
-What gets extracted: party names and addresses, effective date, term length, renewal clauses, payment schedule, governing law, key obligation clauses, signatories. What it feeds: a matter management system (Clio, Actionstep, Insight Legal), an internal contract database, or directly into a matter summary template. The win: contract intake going from a 30-minute manual review to a 2-minute model run plus a human verification step. The deeper sector context is in [AI for UK law firms](/industries/ai-for-law-firms) and the related article [what AI implementation actually means for a law firm](/article/what-ai-implementation-means-law-firm).
+What gets extracted: party names and addresses, effective date, term length, renewal clauses, payment schedule, governing law, key obligation clauses, signatories. What it feeds: a matter management system (Clio, Actionstep, Insight Legal), an internal contract database, or directly into a matter summary template. The win: contract intake going from a 30-minute manual review to a 2-minute model run plus a human verification step. The deeper sector context is in [AI for UK law firms](/article/ai-client-intake-law-firms) and the related article [what AI implementation actually means for a law firm](/article/what-ai-implementation-means-law-firm).
 
 ### Invoices
 
@@ -71,7 +71,7 @@ What gets extracted: supplier name, invoice number, invoice date, due date, line
 
 Loan applications, mortgage submissions, insurance proposals, planning applications, grant applications. Each one is a form that needs to land structured in a CRM or pipeline tool. Most arrive as PDFs, scans, or emailed attachments rather than through a web form.
 
-What gets extracted: every form field the application uses, mapped to the structure of your downstream system. What it feeds: HubSpot, Salesforce, a custom CRM, or a sector-specific tool like Encompass or Mortgage Magic. The win: applications becoming workable pipeline records in minutes instead of next-day batches. If the receiving system is your agency's project tooling rather than a financial system, the agency-flavoured version of this pattern is covered in [AI for UK agencies](/industries/ai-for-agencies) and [how to automate client intake without custom software](/article/automate-client-intake-without-custom-software).
+What gets extracted: every form field the application uses, mapped to the structure of your downstream system. What it feeds: HubSpot, Salesforce, a custom CRM, or a sector-specific tool like Encompass or Mortgage Magic. The win: applications becoming workable pipeline records in minutes instead of next-day batches. If the receiving system is your agency's project tooling rather than a financial system, the agency-flavoured version of this pattern is covered in [AI for UK agencies](/article/agency-workflows-automate-first) and [how to automate client intake without custom software](/article/automate-client-intake-without-custom-software).
 
 ## The stack: what runs under the hood
 
@@ -157,7 +157,7 @@ A bespoke pipeline using the stack described above. OCR + LLM extraction + valid
 
 **Avoid this when:** the volume is too small to justify the build cost, or your document workflow is genuinely standard enough that a SaaS tool would do the job.
 
-**UK cost:** typically £3,000 to £12,000 for the initial build depending on complexity, plus a monthly maintenance or retainer (£300 to £1,500) to keep it running and improving. This is the path I most often build for UK [accountancy practices](/industries/ai-for-accountancy-firms), [law firms](/industries/ai-for-law-firms) and [agencies](/industries/ai-for-agencies). If you're outside those three sectors, the industries directory lists the verticals coming next, and the same custom build pattern applies.
+**UK cost:** typically £3,000 to £12,000 for the initial build depending on complexity, plus a monthly maintenance or retainer (£300 to £1,500) to keep it running and improving. This is the path I most often build for UK [accountancy practices](/article/ai-client-onboarding-accountancy-uk), [law firms](/article/ai-client-intake-law-firms) and [agencies](/article/agency-workflows-automate-first). If you're outside those three sectors, the industries directory lists the verticals coming next, and the same custom build pattern applies.
 
 ## What it costs in the UK
 
@@ -227,7 +227,7 @@ Per-document API costs are typically under 5 pence. A SaaS extraction tool runs 
 
 ### Which AI model is best for data extraction in 2026?
 
-Claude Sonnet currently leads on structured extraction where the model needs to follow a schema carefully and not hallucinate. Claude's structured-output mode is a meaningful reliability advantage. GPT-4.1 is competitive on very long-context documents. Claude Haiku and GPT-4o-mini are the right pick for high-volume classification sub-tasks where cost matters. Open-weight models like Llama 3 and Mistral via Ollama are credible for on-premises requirements but need to be evaluated on your specific document type rather than assumed parity.
+Claude Sonnet currently leads on structured extraction where the model needs to follow a schema carefully and not hallucinate. Claude's structured-output mode is a meaningful reliability advantage. GPT-4.1 is competitive on very long-context documents. Claude Haiku and GPT-4o-mini are the right pick for high-volume classification sub-tasks where cost matters. Open-weight models like Llama 3 and Mistral via Ollama are credible for on-premises requirements but need to be evaluated on your specific document type rather than assumed parity. For work other than extraction, [which LLM to pick for business use](/article/how-to-choose-an-llm-for-business-use-uk-2026) has the wider comparison.
 
 ---
 

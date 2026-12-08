@@ -18,7 +18,7 @@ I'm writing it from the consultant side of that table, so I'll be straight about
 
 For most UK SMEs in 2026, an AI consultant is the right choice for single-workflow builds, retainers under £2,000 a month, and anything that needs to ship inside two months. An AI agency is the right choice for multi-team rollouts, enterprise procurement, regulated industries with formal vendor requirements, and budgets above roughly £40,000.
 
-The cost difference is real. Freelance and solo consultants in the UK typically charge [£500 to £1,200 a day, with hourly rates of £80 to £200](https://nicolalazzari.ai/guides/ai-consultant-pricing-guide-uk). Agencies sit around £950 to £1,800 a day. Big Four and enterprise consultancies start at £1,500 and run past £3,000.
+The cost difference is real. Freelance and solo consultants in the UK typically charge [£500 to £1,200 a day, with hourly rates of £80 to £200](https://nicolalazzari.ai/guides/ai-consultant-pricing-guide-uk). Agencies sit around £950 to £1,800 a day. Big Four and enterprise consultancies start at £1,500 and run past £3,000. I've broken down [what drives the price of an AI build](/article/ai-implementation-cost-uk) separately.
 
 For project work, that compounds. The same scope often costs three to five times more through an agency. Some of that extra is real value (account management, redundancy, brand assurance). Some of it is overhead you're paying for whether you use it or not.
 

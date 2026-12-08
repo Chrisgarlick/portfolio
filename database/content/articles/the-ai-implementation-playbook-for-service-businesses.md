@@ -73,7 +73,7 @@ Not every manual workflow is worth automating. Some are too infrequent to justif
 
 For a [law firm](/article/ai-client-intake-law-firms), the highest-impact workflows are usually [document drafting](/article/what-ai-implementation-means-law-firm) (engagement letters, NDAs, standard contracts), client intake (onboarding new clients), and compliance document preparation.
 
-For an [agency](/article/agency-workflows-automate-first), it's typically client reporting (the monthly report grind), content production pipelines, and client onboarding.
+For an [agency](/article/agency-workflows-automate-first), it's typically client reporting ([the monthly report grind](/article/ai-reporting-automation-agencies)), content production pipelines, and client onboarding.
 
 For an [accountancy practice](/article/ai-client-onboarding-accountancy-uk), it's client onboarding (the 12-touchpoint nightmare), compliance document preparation, and data entry from source documents.
 
@@ -109,7 +109,7 @@ This is the question everyone wants answered and most providers dodge. Here's th
 
 AI implementation for a service business typically involves two components: an **initial build** and an **ongoing retainer**.
 
-**The build** covers the audit, system design, development, testing, and deployment. This is a fixed-fee engagement - the cost is agreed before work starts and doesn't change. For a single-workflow automation, the build typically falls in the range of a few thousand pounds. The exact figure depends on complexity, integration requirements, and how many systems need to talk to each other.
+**The build** covers the audit, system design, development, testing, and deployment. This is a fixed-fee engagement - the cost is agreed before work starts and doesn't change. For a single-workflow automation, the build typically falls in the range of a few thousand pounds. The exact figure depends on complexity, integration requirements, and how many systems need to talk to each other. There's more on [the cost drivers in AI implementation](/article/ai-implementation-cost-uk).
 
 **The retainer** covers ongoing monitoring, maintenance, updates, and improvements. This is a monthly fee that keeps the system running and improving. It covers things like: fixing issues when a third-party API changes, adding handling for edge cases that emerge in real use, extending the system when you want to automate the next workflow, and regular performance reporting so you can see the ROI.
 
@@ -154,7 +154,7 @@ I've seen these patterns play out across dozens of projects. Avoid them and you'
 
 ## How to Choose an AI Implementation Partner
 
-If you're evaluating providers, here's what to look for and what to avoid.
+If you're evaluating providers, here's what to look for and what to avoid. If you're deciding between a solo consultant and an agency, I've [compared the two](/article/ai-consultant-vs-agency-uk).
 
 ### Green flags
 
@@ -202,7 +202,7 @@ If you're looking at your own operations and wondering where AI implementation c
 
 ### What is AI implementation for a small business?
 
-AI implementation for a small business means identifying the manual, repetitive workflows that cost you the most time - like document drafting, client onboarding, or data entry - and building automated systems to handle them. It's not about chatbots or replacing staff. It's about eliminating the repetitive work so your team can focus on higher-value tasks.
+AI implementation for a small business means identifying the manual, repetitive workflows that cost you the most time - like document drafting, client onboarding, or data entry - and building automated systems to handle them. It's not about chatbots or replacing staff. It's about eliminating the repetitive work so your team can focus on higher-value tasks. For a one-person business, [the solo operator stack](/article/solo-operator-ai-stack) shows the same idea at a smaller scale.
 
 ### How long does AI implementation take?
 
@@ -233,4 +233,4 @@ If this was useful, the related pages and pieces:
 - AI Implementation. the service version, with case study examples and FAQ
 - Workflow Automation. how the multi-step automation lane is built
 - Custom AI Agents. when the task needs judgement, not just execution
-- Data Extraction. getting structured data out of messy sources
+- [Data Extraction](/article/ai-data-extraction-uk-guide). getting structured data out of messy sources

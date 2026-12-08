@@ -40,7 +40,7 @@ It is not magic. The model still gets things wrong. The point is that **it gets 
 
 ## The pattern that actually works
 
-Every extraction pipeline I've built follows the same four-stage skeleton. Get the four stages right and the specific document type barely matters.
+Every [extraction pipeline](/article/ai-data-extraction-uk-guide) I've built follows the same four-stage skeleton. Get the four stages right and the specific document type barely matters.
 
 ### 1. Schema first
 
@@ -79,7 +79,7 @@ Anything that passes validation lands directly in the system of record. Anything
 
 ## A worked example: supplier-invoice parsing for an accountancy practice
 
-A six-person bookkeeping practice was processing roughly 1,200 supplier invoices a month across their client portfolio. The work was being done by hand, a junior opens the invoice, reads it, picks out the supplier, the date, the line items, the total, the VAT, and types them into the client's Xero file under the right account code.
+A six-person bookkeeping practice was processing roughly 1,200 supplier invoices a month across their client portfolio. The work was being done by hand, a junior opens the invoice, reads it, picks out the supplier, the date, the line items, the total, the VAT, and types them into the client's Xero file under the right account code. (For what doing this with another hire would cost instead, see [AI vs hiring for accountancy firms](/article/ai-vs-hiring-accountancy).)
 
 Each invoice averaged 2–3 minutes. That's 40–60 hours a month across the team, on work that is genuinely just data entry.
 
@@ -121,4 +121,4 @@ Honest list. Don't commission a build for these cases yet, you'll be disappointe
 
 ---
 
-Got a stack of documents that needs to be data? [See how I build data extraction pipelines](/services/data-extraction) or [run a free site audit](/tools/site-audit) and tell me which document is eating your team's week, we can take it from there.
+Got a stack of documents that needs to be data? [See how I build data extraction pipelines](/services/ai) or [run a free site audit](/tools/site-audit) and tell me which document is eating your team's week, we can take it from there.

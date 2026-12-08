@@ -35,7 +35,7 @@ So you're paying twice. Once in the hours you don't bill while writing it, and a
 
 ### 1. Proposal templates you clone
 
-Start with two or three proposal templates that cover the shapes of work you actually pitch for. A project build, a retainer, a fixed-scope sprint. Each one has your structure already in place: the framing, the scope language, the boilerplate terms, the bit where you explain how you work.
+Start with two or three proposal templates that cover the shapes of work you actually pitch for. A project build, a retainer, a fixed-scope sprint. Each one has your structure already in place: the framing, the scope language, the boilerplate terms, the bit where you explain how you work. My own proposals are written as plain text and set as branded PDFs by [Typeset](/work/typeset), a service I built for that job.
 
 The first template takes thirty minutes to get right. Every proposal after that is a clone, not a blank page. That single change is what turns proposal writing from a dreaded Friday-night job into a ten-minute task.
 
@@ -100,7 +100,7 @@ Only if you let it. A generic prompt produces generic output. The work is in bui
 
 ### Which AI model is best for writing freelance proposals?
 
-I use Claude for proposal drafting because the writing quality and tone control are strongest, but the model matters less than the prompt and templates behind it. A great prompt on an average model beats a lazy prompt on the best model. Pick one you're comfortable with and put the effort into the system around it.
+I use Claude for proposal drafting because the writing quality and tone control are strongest, but the model matters less than the prompt and templates behind it. A great prompt on an average model beats a lazy prompt on the best model. Pick one you're comfortable with and put the effort into the system around it. If the choice matters more for your business, [choosing an LLM for business use](/article/how-to-choose-an-llm-for-business-use-uk-2026) goes through the options.
 
 ### Is it safe to put a client's brief into an AI tool?
 
@@ -108,10 +108,10 @@ Use a paid business tier where your inputs aren't used for training, avoid pasti
 
 ### Can this work for any type of freelancer?
 
-Yes. The four parts apply whether you're a designer, developer, copywriter, or consultant. The templates and the brief-to-proposal prompt change to fit your work, but the system is the same: clone the structure, draft fast, follow up, onboard consistently.
+Yes. The four parts apply whether you're a designer, developer, copywriter, or consultant. The templates and the brief-to-proposal prompt change to fit your work, but the system is the same: clone the structure, draft fast, follow up, onboard consistently. Tradespeople quoting from the van have their own version in [AI tools for UK tradespeople](/article/5-ai-tools-tradespeople-2026).
 
 ## The bottom line
 
-You're probably not short on talent. You're short on the hours that talent needs to reach more clients. A proposal pack gives those hours back and makes sure the brief that lands on Tuesday gets a sharp, personal proposal the same day, not three days later when it's already gone cold.
+You're probably not short on talent. You're short on the hours that talent needs to reach more clients. A proposal pack gives those hours back and makes sure the brief that lands on Tuesday gets a sharp, personal proposal the same day, not three days later when it's already gone cold. For the content, reviews and case studies that also fall off a freelancer's list, see [the solo operator AI stack](/article/solo-operator-ai-stack).
 
-If you want the version I actually use, with the templates, the brief-to-proposal prompt, the follow-up sequence, and the onboarding kit ready to clone, you can grab the freelancer's AI proposal pack here. And if you'd rather talk through how to wire this into your own workflow, [get in touch](https://chrisgarlick.com/contact) and we can have a chat about what would work best for you.
+If you want the version I actually use, with the templates, the brief-to-proposal prompt, the follow-up sequence, and the onboarding kit ready to clone, you can grab the freelancer's AI proposal pack here. And if you'd rather talk through how to wire this into your own workflow, [get in touch](/contact) and we can have a chat about what would work best for you.

@@ -125,7 +125,7 @@ Not every tool fits every trade. Here's the honest version.
 
 **Emergency / fault trades** (plumbers, electricians, boiler engineers) get max value from tools 2, 4 and 5. The work is harder to photograph compellingly, but voice-mode quoting, automated review chasing and follow-up automation directly recover billable hours. Skip Submagic if Reels feel forced for your trade.
 
-**Mixed practices** (multi-skilled solo operators) genuinely benefit from all five. The £120 a month all-in is comfortably below what missing one extra job a month would cost you.
+**Mixed practices** ([multi-skilled solo operators](/article/solo-operator-ai-stack)) genuinely benefit from all five. The £120 a month all-in is comfortably below what missing one extra job a month would cost you.
 
 If you can't picture which one you are, do tool 2 (ChatGPT mobile) and tool 3 (GBP weekly post) first regardless. They're free or nearly free, work for any trade, and you'll get a feel for what's missing once they're running.
 

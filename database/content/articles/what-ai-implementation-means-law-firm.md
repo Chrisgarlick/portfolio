@@ -96,7 +96,7 @@ For very small firms (under 5 people), the time savings may not justify the inve
 
 ## My Take
 
-AI implementation for law firms isn't about being on the cutting edge of technology. It's about removing the operational friction that prevents your lawyers from doing their best work. Document drafting, [client onboarding](/article/agency-workflows-automate-first), compliance prep - these are the workflows that eat hours every week, and they're exactly the kind of repetitive, structured work that automation handles well.
+AI implementation for law firms isn't about being on the cutting edge of technology. It's about removing the operational friction that prevents your lawyers from doing their best work. Document drafting, [onboarding new clients](/article/agency-workflows-automate-first), compliance prep - these are the workflows that eat hours every week, and they're exactly the kind of repetitive, structured work that automation handles well.
 
 If your firm is spending significant time on templated documents, manual onboarding, or compliance assembly, it's worth having a conversation about what automation could look like. I'd be happy to walk you through the specifics for your firm - get in touch and we can take it from there.
 
@@ -131,6 +131,6 @@ No. AI implementation systems are built to integrate with your existing tools - 
 If this was useful, the related pages and pieces:
 
 - [AI for Law Firms](/article/ai-client-intake-law-firms). the four legal workflows worth automating first
-- Data Extraction. how the contract-extraction pipeline gets built
+- [Data Extraction](/article/ai-data-extraction-uk-guide). how the contract-extraction pipeline gets built
 - Custom AI Agents. for first-pass contract review and matter summarisation
 - [Run a free site audit](/tools/site-audit). tell me the workflow eating your fee-earners' weeks

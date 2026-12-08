@@ -88,7 +88,7 @@ Three structural wins that show up consistently in client builds.
 
 **AI processing at API cost, not platform cost.** Call Claude or GPT-4 directly. Pay the per-token cost. No markup, no task multiplier, no rate limit imposed by a platform that's also throttling thousands of other tenants.
 
-The total cost of a custom build for a UK SME typically runs [£10,000 to £30,000 for a single-workflow AI build, or £15,000 to £50,000 for a RAG and chatbot system](https://openkit.co.uk/blog/posts/ai-development-cost-uk-guide). Multi-agent orchestration sits at £40,000 to £150,000.
+[The total cost of a custom build](/article/ai-implementation-cost-uk) for a UK SME typically runs [£10,000 to £30,000 for a single-workflow AI build, or £15,000 to £50,000 for a RAG and chatbot system](https://openkit.co.uk/blog/posts/ai-development-cost-uk-guide). Multi-agent orchestration sits at £40,000 to £150,000. If you're not sure what the RAG part involves, [what RAG is and what it costs](/article/what-is-rag-retrieval-augmented-generation-explained-uk-edition) explains it.
 
 That's the upfront cost. Ongoing AI processing costs run roughly £20 to £300 a month for a typical SME workflow. The break-even on a £15,000 custom build against a £400 a month Zapier bill is around 36 months, give or take. At a £1,000 a month Zapier bill, break-even is closer to 18 months. Past that, custom is pure saving.
 

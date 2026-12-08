@@ -69,7 +69,7 @@ My bet? "AI code auditor" becomes one of the most in-demand roles in tech within
 
 ---
 
-If you're integrating AI tools into your [development workflow](/services/ai-implementation) and want to make sure you're building the review processes alongside the productivity gains, [get in touch](/contact). I help teams set up [AI-assisted workflows](/article/agency-workflows-automate-first) that ship fast without shipping vulnerabilities.
+If you're integrating AI tools into your [development workflow](/services/ai) and want to make sure you're building the review processes alongside the productivity gains, [get in touch](/contact). I help teams set up [AI-assisted workflows](/article/agency-workflows-automate-first) that ship fast without shipping vulnerabilities.
 
 ---
 
@@ -78,4 +78,6 @@ If you're integrating AI tools into your [development workflow](/services/ai-imp
 If this was useful, the related pages and pieces:
 
 - [About me](/about). how I actually write code (and why one-person execution matters)
+- [My work](/work). case studies of Kritano, cg-cms, Typeset and this site
+- [Everything I build](/services). websites, web apps and AI work, each from a written scope
 - AI Implementation. what AI-assisted development looks like when it's done right

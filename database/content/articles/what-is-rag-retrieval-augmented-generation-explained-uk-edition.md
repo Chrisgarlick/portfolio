@@ -93,7 +93,7 @@ I've seen these in the wild repeatedly. Each one looks small. Each one quietly d
 
 **No evaluation pipeline.** "It feels like it works" is not a quality metric. A serious RAG build needs golden questions with known correct answers, run automatically every time the prompt or model changes. Without evals, you can't tell whether an update made the system better or worse.
 
-**Treating the LLM as the bottleneck.** The model is rarely the weakest link. Retrieval quality, chunking, and document cleanliness almost always matter more than whether you used Claude Sonnet 4.6 or GPT-5. Spending two weeks A/B testing models while ignoring retrieval is the classic time-sink.
+**Treating the LLM as the bottleneck.** The model is rarely the weakest link. Retrieval quality, chunking, and document cleanliness almost always matter more than whether you used Claude Sonnet 4.6 or GPT-5. Spending two weeks A/B testing models while ignoring retrieval is the classic time-sink. When the model choice does matter, [how I'd choose an LLM for business use](/article/how-to-choose-an-llm-for-business-use-uk-2026) covers the trade-offs.
 
 ## Where RAG fits in a UK SME today
 

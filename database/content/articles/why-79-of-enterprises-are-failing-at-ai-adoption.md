@@ -8,7 +8,7 @@ seo_title: "AI Adoption Challenges: Why 79% of Enterprises Get It Wrong"
 seo_description: "79% of enterprises face AI adoption challenges despite record spending. Here's why most companies are stuck in pilot mode and what the top 20% do differently."
 ---
 
-Have you ever watched a company pour money into AI tools, hire a few consultants, launch a pilot programme - and then... nothing changes? The tools sit there. The team goes back to their old workflows. Leadership quietly stops asking about the ROI.
+Have you ever watched a company pour money into AI tools, [hire a few consultants](/article/ai-consultant-vs-agency-uk), launch a pilot programme - and then... nothing changes? The tools sit there. The team goes back to their old workflows. Leadership quietly stops asking about the ROI.
 
 If that sounds familiar, you're not alone. New data from [Writer's 2026 Enterprise AI Adoption report](https://writer.com/blog/enterprise-ai-adoption-2026/) shows that 79% of organisations face significant challenges adopting AI - a double-digit increase from 2025. This is happening despite record investment. We're talking [$650 billion annually](https://www.globenewswire.com/news-release/2026/05/05/3288006/0/en/AI-Investment-Activity-to-Surpass-650-Billion-Annually-as-Enterprise-Adoption-Accelerates-Toward-2026.html) flowing into AI infrastructure globally.
 

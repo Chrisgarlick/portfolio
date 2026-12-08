@@ -47,11 +47,11 @@ The intake stack I reach for first is intentionally boring. Every part of it is 
 
 ### 1. An AI model for the language work
 
-Claude or ChatGPT. Either is fine. You use it to draft the acknowledgement reply, to extract structured data from messy emails, to qualify the lead against a checklist, and to generate the first draft of the proposal. The model never sends anything itself, it just produces text a human reviews and clicks send on. **That review step is doing real work**, it is the quality control that keeps a human on the hook for what goes out.
+Claude or ChatGPT. Either is fine. You use it to draft the acknowledgement reply, to extract structured data from messy emails, to qualify the lead against a checklist, and to generate [the first draft of the proposal](/article/ai-proposal-pack-freelancers). The model never sends anything itself, it just produces text a human reviews and clicks send on. **That review step is doing real work**, it is the quality control that keeps a human on the hook for what goes out.
 
 ### 2. An automation layer for the moving-data work
 
-Zapier or Make. The job here is to take a form submission and fan it out: copy the lead into your spreadsheet, send a Slack ping to you, draft the reply in your email client, create a calendar holding-slot. None of these steps are intelligent. They are plumbing. The automation layer does plumbing well and cheaply.
+Zapier or Make. The job here is to take a form submission and fan it out: copy the lead into your spreadsheet, send a Slack ping to you, draft the reply in your email client, create a calendar holding-slot. None of these steps are intelligent. They are plumbing. The automation layer [does plumbing well and cheaply](/article/zapier-vs-custom-ai).
 
 ### 3. A single source of truth
 

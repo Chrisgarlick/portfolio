@@ -87,7 +87,7 @@ You've got three sensible options in 2026, and the right one depends entirely on
 - **PDF + email**, AI-generated, sent on schedule. Works for clients who still want the deliverable in their inbox. Cheaper to deliver, but you lose the always-on dashboard benefit.
 - **Slack or Teams summary**, sent weekly. Good for performance-first clients who want a Monday morning heartbeat. Pair with a monthly narrative report for the strategic view.
 
-The mistake I see UK agencies make is picking one format and forcing every client into it. Different sectors expect different things. A property developer wants a PDF in their inbox. A SaaS founder wants a Slack summary. Match the format to the buyer, not your internal preference.
+The mistake I see UK agencies make is picking one format and forcing every client into it. Different sectors expect different things. A property developer wants a PDF in their inbox. A SaaS founder wants a Slack summary. Match the format to the buyer, not your internal preference. If PDF is the format, the layout can be automated too: [my PDF service, Typeset](/work/typeset), sets proposals and audit reports from structured content in each client's brand.
 
 ## The Honest Trade-Off
 

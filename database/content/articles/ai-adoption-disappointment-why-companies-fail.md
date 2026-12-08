@@ -54,7 +54,7 @@ That's not AI transformation. That's AI distribution. There's an enormous differ
 
 The companies calling AI a disappointment almost always share three characteristics:
 
-**They automated existing processes instead of redesigning them.** As the [Faros AI report](https://www.faros.ai/blog/ai-software-engineering) puts it, companies are "trying to automate existing processes - tasks designed by and for human workers - without reimagining how the work should actually be done." You can't bolt AI onto a broken workflow and expect transformation. I've written about what proper workflow redesign looks like for both [law firms](/article/what-ai-implementation-means-law-firm) and [agencies](/article/agency-workflows-automate-first) - the pattern is always the same: audit first, then build.
+**They automated existing processes instead of redesigning them.** As the [Faros AI report](https://www.faros.ai/blog/ai-software-engineering) puts it, companies are "trying to automate existing processes - tasks designed by and for human workers - without reimagining how the work should actually be done." You can't bolt AI onto a broken workflow and expect transformation. I've written about what proper workflow redesign looks like for both [law firm workflows](/article/what-ai-implementation-means-law-firm) and [agencies](/article/agency-workflows-automate-first) - the pattern is always the same: audit first, then build.
 
 **They trained individuals but not teams.** Most AI training is "here's how Copilot works" - individual tool tutorials. But software development is a team sport. If your developers are generating 154% larger PRs but your review process hasn't adapted, you've just moved the bottleneck.
 
@@ -119,4 +119,5 @@ No. The tools work well. The implementation is what fails. Companies should shif
 If this was useful, the related pages and pieces:
 
 - [Quick fit check](/contact). 5-question diagnostic to figure out whether implementation makes sense for you yet
+- [Case studies](/work). the products and sites I've built, with their numbers
 - AI Implementation. the four-phase process that avoids the disappointment trap

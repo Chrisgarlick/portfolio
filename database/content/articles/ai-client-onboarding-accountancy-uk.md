@@ -38,7 +38,7 @@ AI and automation can take over four chunks of the onboarding process: chasing a
 
 **Sanctions and PEP screening.** The same automated pass that verifies identity screens the client against sanctions lists and politically-exposed-person databases, and colour-codes the result. Your team sees a clear flag, not a pile of raw data to interpret.
 
-**Drafting the standard paperwork.** Engagement letters, proposals and professional clearance requests follow templates. AI drafts them from the client's details so your team reviews and signs rather than writing from scratch. [Thomson Reuters lists this kind of workflow automation as one of the clearest wins for UK practices](https://tax.thomsonreuters.co.uk/blog/six-benefits-of-accounting-workflow-automation-for-uk-practices/).
+**Drafting the standard paperwork.** Engagement letters, proposals and professional clearance requests follow templates. AI drafts them from the client's details so your team reviews and signs rather than writing from scratch. [Thomson Reuters lists this kind of workflow automation as one of the clearest wins for UK practices](https://tax.thomsonreuters.co.uk/blog/six-benefits-of-accounting-workflow-automation-for-uk-practices/). Freelancers can do the same for proposals with [an AI proposal pack](/article/ai-proposal-pack-freelancers), which turns a brief into a proposal the same day.
 
 ## Where a human still has to decide
 
@@ -78,7 +78,7 @@ Yes, when implemented properly. Automation executes the verification, screening,
 
 ### How much does AML onboarding software cost?
 
-AML and ID verification checks start from around £2.10 plus VAT per check, with practice-wide automation tools typically charged on a monthly subscription on top. The real return comes from the staff time saved against 110 minutes of manual work per client.
+AML and ID verification checks start from around £2.10 plus VAT per check, with practice-wide automation tools typically charged on a monthly subscription on top. The real return comes from [the staff time saved](/article/ai-vs-hiring-accountancy) against 110 minutes of manual work per client.
 
 ### What part of onboarding should not be automated?
 

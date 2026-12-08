@@ -11,7 +11,7 @@ seo_description: "The three workflows every digital agency should automate first
 
 If your agency bills £800k per year and your team spends 2 days per month per client on reporting alone, you're burning 15-20% of your capacity on formatting data someone already has. That's not a technology problem. It's an operations problem.
 
-Most agency founders I talk to have already tried the obvious solutions. Zapier flows. Make scenarios. ChatGPT for first drafts. These tools work for simple tasks. They fall apart at scale, and nobody maintains them when they break. It's the same pattern behind [why 48% of enterprises call AI adoption a disappointment](/article/ai-adoption-disappointment-why-companies-fail) - tools without workflow redesign. This post covers what to automate, how to build it properly, and what the results actually look like.
+Most agency founders I talk to have already tried the obvious solutions. Zapier flows. Make scenarios. ChatGPT for first drafts. These tools work for simple tasks. [They fall apart at scale](/article/zapier-vs-custom-ai), and nobody maintains them when they break. It's the same pattern behind [why 48% of enterprises call AI adoption a disappointment](/article/ai-adoption-disappointment-why-companies-fail) - tools without workflow redesign. This post covers what to automate, how to build it properly, and what the results actually look like.
 
 ## The Three That Matter Most
 
@@ -23,7 +23,7 @@ I've seen agencies try to automate everything at once. It doesn't work. Start wi
 
 I'm not dismissing these tools. They're useful for simple trigger-action sequences. Send a Slack message when a form is submitted. Add a row to a spreadsheet when an email arrives. Perfectly fine for that.
 
-The problem comes when agencies try to build operational workflows on them. A reporting pipeline that pulls data from Google Analytics, Facebook Ads, and a CRM, then formats it into a branded PDF and emails it to the client on the first Monday of every month - that's not a Zapier flow. That's a system.
+The problem comes when agencies try to build operational workflows on them. A reporting pipeline that pulls data from Google Analytics, Facebook Ads, and a CRM, then formats it into a branded PDF and emails it to the client on the first Monday of every month - that's not a Zapier flow. That's a system. The branded PDF step alone is why I built [Typeset](/work/typeset) for my own proposals and reports.
 
 Zapier flows break silently. Nobody notices until someone emails asking where their report is. There's no error handling, no fallback, no monitoring. And when the person who built the flow leaves the agency, nobody knows how to fix it.
 
@@ -73,7 +73,7 @@ The Build: £5,000-£8,000. Fixed fee. Full scope. You know the number before I 
 
 The Retainer: £3,000-£6,000 per month. Maintenance, new workflows, monthly reporting.
 
-For an 8-person agency billing £800k per year, automating reporting alone recovers the equivalent of a full-time salary. The maths isn't complicated - if you're spending 20 days a month on manual reporting and that drops to 5 hours, the savings are obvious.
+For an 8-person agency billing £800k per year, [automating reporting](/article/ai-reporting-automation-agencies) alone recovers the equivalent of a full-time salary. The maths isn't complicated - if you're spending 20 days a month on manual reporting and that drops to 5 hours, the savings are obvious.
 
 ## What Not to Automate
 
@@ -89,7 +89,7 @@ In my honest opinion, knowing what not to automate is just as important as knowi
 
 This is something I keep coming back to. The agencies that get real value from automation are the ones that start with operations, not technology. They map their workflows, identify the repeatable tasks, and build systems around how their agency actually runs.
 
-The ones that struggle are the ones that buy a bunch of AI tools, tell their team to "use AI more", and wonder why nothing changed. The tool is never the bottleneck. The process is. I apply the same approach to [law firms](/article/what-ai-implementation-means-law-firm) - different industry, same principle.
+The ones that struggle are the ones that buy a bunch of AI tools, tell their team to "use AI more", and wonder why nothing changed. The tool is never the bottleneck. The process is. I apply the same approach to [AI implementation for law firms](/article/what-ai-implementation-means-law-firm) - different industry, same principle.
 
 If any of this sounds like your agency, I'd love to hear about what you're dealing with. Drop me a message and let's have a chat about what would actually make a difference.
 

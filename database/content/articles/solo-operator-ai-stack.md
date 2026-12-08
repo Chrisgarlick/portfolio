@@ -37,7 +37,7 @@ One honest warning. The first couple of attempts will sound a bit generic, becau
 
 The reputation layer sends a review request automatically after every completed job, so you never have to remember to ask. A simple trigger fires a personalised message with a direct link to your Google review page the moment you mark a job done. More reviews, no awkward chasing, better local search ranking.
 
-Reviews are the highest-leverage thing most solo operators ignore. [BrightLocal's 2026 Local Consumer Review Survey](https://www.brightlocal.com/research/local-consumer-review-survey/) found that 97% of consumers read reviews for local businesses, and Google is still where most of them look. Your reviews are doing your selling while you sleep, or they would be, if you had any recent ones.
+Reviews are the highest-leverage thing most solo operators ignore. [BrightLocal's 2026 Local Consumer Review Survey](https://www.brightlocal.com/research/local-consumer-review-survey/) found that 97% of consumers read reviews for local businesses, and Google is still where most of them look. Your reviews are doing your selling while you sleep, or they would be, if you had any recent ones. If you work in a trade, [five phone-friendly AI tools for tradespeople](/article/5-ai-tools-tradespeople-2026) covers review chasing with NiceJob.
 
 The reason you don't ask isn't laziness. It's that asking lands right at the end of a job, when you're already onto the next thing, and it feels a bit cap-in-hand. So automate the ask out of your hands entirely. When you close a job in your invoicing tool or tick it off a list, that fires an automation (a Zapier or Make flow, or even a scheduled message) that sends the customer a short, warm note drafted in your voice with the review link built in. You approve the wording once. After that it just runs.
 
@@ -51,7 +51,7 @@ Case studies are the asset solo operators most want and least produce, because f
 
 The fix is a repeatable extraction prompt. After a job, you answer the same five questions out loud: what was the client's problem, what did you do, what changed, what would surprise people, and what's one number you can share. Five minutes of talking. The model does the structuring, the headline, and a draft meta description. The first one takes you fifteen minutes end to end. Every one after that is faster, because the prompt's already built.
 
-In my honest opinion, this is the layer that quietly changes how you sell. Once you've got even three real case studies live, your enquiries start arriving warmer, because people have already seen you do the thing they need.
+In my honest opinion, this is the layer that quietly changes how you sell. Once you've got even three real case studies live, your enquiries start arriving warmer, because people have already seen you do the thing they need. Mine are [on my work page](/work).
 
 ## Layer 4: One monthly SEO blog post from what you know
 
@@ -101,4 +101,4 @@ Start with the content layer: one voice note on a Monday turned into a week of s
 
 The solo operator AI stack isn't about doing more. It's about making sure the work that grows your business stops losing the daily fight with the work that pays the bills. Build it in order, keep yourself in the loop, and you reclaim the compounding tasks without becoming a full-time marketer.
 
-If you want the exact stack, the prompts, the weekly cadence, and the order to roll it out, I've put it all in one place. Grab The Solo Operator AI Stack resource, or take a look at how I work with solo operators. And if you'd rather just have it set up for you, [get in touch](/contact) and we can have a chat about what would fit your week.
+If you want the exact stack, the prompts, the weekly cadence, and the order to roll it out, I've put it all in one place. Grab The Solo Operator AI Stack resource, or take a look at how I work with solo operators. And if you'd rather just have it set up for you, [get in touch](/contact) and we can have a chat about what would fit your week. If proposals are what eat your evenings, [the AI proposal pack](/article/ai-proposal-pack-freelancers) covers that side.

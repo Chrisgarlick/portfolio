@@ -54,7 +54,7 @@ AI extraction and AI agents work because humans handle the uncertain cases. The 
 
 Builds for [law firms](/article/ai-client-intake-law-firms) and [accountancy practices](/article/ai-client-onboarding-accountancy-uk) often need additional logging, data-flow documentation, and configurable retention policies to align with SRA, ICAEW or ACCA expectations. This isn't a huge part of the work, but it isn't zero, and it needs designing in from the start rather than bolting on.
 
-For [marketing agencies](/article/agency-workflows-automate-first), there's no equivalent regulatory layer. The same complexity of build often costs less in this sector for that reason.
+For [marketing agencies](/article/agency-workflows-automate-first), there's no equivalent regulatory layer. The same complexity of build often costs less in this sector for that reason. [Automating an agency's client reporting](/article/ai-reporting-automation-agencies) is a common example.
 
 ### 6. Maintenance after go-live
 
@@ -176,7 +176,7 @@ The cost question only makes sense in comparison. Here's how a fixed-price build
 
 ### Compared to hiring an in-house developer
 
-A developer's fully loaded cost is salary plus employer NI, pension, tooling and overhead, every year, and more again for someone senior with AI experience. For a typical SME that wants one specific workflow automated, that's an order of magnitude more than a Build plus ongoing support, before you've even hired anyone.
+A developer's fully loaded cost is salary plus employer NI, pension, tooling and overhead, every year, and more again for someone senior with AI experience. For a typical SME that wants one specific workflow automated, that's an order of magnitude more than a Build plus ongoing support, before you've even hired anyone. For accountancy practices, I've set out [what a new hire costs against automation](/article/ai-vs-hiring-accountancy).
 
 The break-even point sits at three or four full-time AI builds per year. Above that, in-house wins on cost. Below it, the fractional outside-developer model wins.
 
@@ -186,13 +186,13 @@ SaaS automation tools (Zapier, Make, n8n) are cheap on the surface. The catch is
 
 For genuinely simple, structured automations they're fine. For the messy real-world workflows most UK SMEs actually have, they hit a ceiling fast. Custom logic gets stuffed into webhook handlers, integrations stop working when an upstream changes, nobody knows how to fix them. The total cost of ownership over two years often ends up higher than a Build with ongoing support once you count the engineer-hours.
 
-A useful rule of thumb. If the workflow can be described in five steps and each step is one API call, Zapier is probably cheaper. If it can't, custom is cheaper over two years.
+A useful rule of thumb. If the workflow can be described in five steps and each step is one API call, [Zapier is probably cheaper](/article/zapier-vs-custom-ai). If it can't, custom is cheaper over two years.
 
 ### Compared to an enterprise consultancy
 
 Enterprise consultancies pricing AI implementation for mid-market firms usually start with a discovery phase, a slide deck and a roadmap, then hand off to an offshore delivery team. The build often runs three to six months. The post-launch reality is hit-and-miss.
 
-For UK SMEs the consultancy route is usually the wrong shape. Too slow, too expensive, too removed from your operational reality. Direct execution (a solo operator who scopes, builds and maintains) is the right shape until you outgrow it.
+For UK SMEs [the consultancy route](/article/ai-consultant-vs-agency-uk) is usually the wrong shape. Too slow, too expensive, too removed from your operational reality. Direct execution (a solo operator who scopes, builds and maintains) is the right shape until you outgrow it.
 
 ## When the ROI lands
 
@@ -231,7 +231,7 @@ Three reasons. Fixed pricing aligns incentives (I want to ship efficiently, you 
 
 ### What's the smallest AI implementation you'd take on?
 
-A Focused Fix: a single, well-understood workflow at a small business. Below that, the scoping and handover overhead means neither of us comes out ahead. If your workflow is genuinely tiny (under three hours of manual work a week), AI implementation probably isn't the right answer yet. Either combine it with another workflow or come back when the volume justifies it.
+A Focused Fix: a single, well-understood workflow at a small business. Below that, the scoping and handover overhead means neither of us comes out ahead. If your workflow is genuinely tiny (under three hours of manual work a week), AI implementation probably isn't the right answer yet. Either combine it with another workflow or come back when the volume justifies it. For a tradesperson, off-the-shelf tools usually come first: [five AI tools for UK trades](/article/5-ai-tools-tradespeople-2026), all set up from a phone.
 
 ### Do you charge a discovery or audit fee?
 

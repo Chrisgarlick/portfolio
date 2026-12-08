@@ -43,7 +43,7 @@ Three reasons businesses keep choosing them despite the cost.
 
 **Operational simplicity.** A closed API is one HTTP call. No GPU procurement, no model serving infrastructure, no monitoring, no version pinning, no security patching. For most UK SMEs without dedicated MLOps capacity, the API model removes 80% of the engineering work.
 
-**Caching and batch discounts.** Anthropic's prompt caching, OpenAI's automatic prefix cache, and Gemini's context caching mean [repeat traffic is now 2-10x cheaper than the headline rate](https://chatforest.com/guides/llm-api-pricing-comparison-2026/). The economics of using Claude on a RAG system are nothing like they were two years ago.
+**Caching and batch discounts.** Anthropic's prompt caching, OpenAI's automatic prefix cache, and Gemini's context caching mean [repeat traffic is now 2-10x cheaper than the headline rate](https://chatforest.com/guides/llm-api-pricing-comparison-2026/). The economics of using Claude on [a RAG system](/article/what-is-rag-retrieval-augmented-generation-explained-uk-edition) are nothing like they were two years ago.
 
 ## The case for open-source LLMs (and why it's stronger than most consultants will tell you)
 
