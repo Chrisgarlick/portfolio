@@ -57,13 +57,13 @@ With WP-CLI on the server, three commands tell me most of the story:
 - `wp plugin list` for every plugin, whether it's active, and whether an update is waiting
 - `wp theme list` for the theme and any parent theme
 
-No WP-CLI? **Dashboard > Updates** shows the same, and **Tools > Site Health** goes further: its Status tab lists what WordPress itself thinks needs attention, and **Info > Server** gives the PHP version. A site on a PHP version that no longer gets security fixes is one of the commonest problems on inherited sites, and often the reason updates were put off.
+No WP-CLI? **Dashboard > Updates** shows the same, and **Tools > Site Health** goes further: its Status tab lists what WordPress itself thinks needs attention, and **Info > Server** gives the PHP version. A PHP version that no longer gets security fixes is a common reason WordPress updates get put off: newer plugins won't install on it.
 
 Write the versions down before you update anything. If something breaks later, that list is how you work out what changed.
 
 ## Which plugins did nobody choose on purpose?
 
-The plugin list says a lot about a site's history. A typical inherited site has a separate plugin for each job (forms, SEO, redirects, email, backups, caching and security), often two for some of them, from as many authors, each updating on its own schedule. For each one, I ask:
+The plugin list says a lot about a site's history. Inherited sites often have a separate plugin for each job (forms, SEO, redirects, email, backups, caching and security), often two for some of them, from as many authors, each updating on its own schedule. For each one, I ask:
 
 - **Is it still maintained?** On WordPress.org, the "Last updated" date and "Tested up to" version tell you. Two years without an update is a warning.
 - **Where did it come from?** Every premium plugin should have a licence, in the business's name. One without could be a nulled copy.
