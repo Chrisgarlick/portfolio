@@ -128,8 +128,10 @@
         "title": "79 URLS, *no broken links.*",
         "title_size": "large",
         "heading_level": "2",
-        "body": "Before the switch I listed all 79 live URLs, and a check of every one runs before each deploy, so nothing indexed broke on the way. Every article stayed, because the writing brings the search traffic.",
-        "background": "plain"
+        "body": "Before the switch I listed all 79 live URLs, and a check of every one runs before each deploy, so nothing indexed broke on the way. Every article stayed, because the writing brings the search traffic. I've turned those checks into a free, printable guide.",
+        "background": "plain",
+        "link_label": "The checklist from this rebuild",
+        "link_url": "/resources/website-rebuild-checklist"
       }
     },
     {

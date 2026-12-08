@@ -118,7 +118,7 @@
         "eyebrow": "Fig. 01 · An example result",
         "title": "SCORES, AND THE\n*top five fixes.*",
         "heading_level": "2",
-        "body": "Each one says why it matters and how to fix it.",
+        "body": "Each one says why it matters and how to fix it. If the fixes add up to a rebuild, my free checklist covers the move, from the first backup to the weeks after launch.",
         "points": [
           {
             "text": "Images missing alt text · 12 images",
@@ -143,7 +143,9 @@
         "caption": "Fig. 01 · a Kritano audit card, example result",
         "background": "tinted",
         "panel": "surface",
-        "swap": false
+        "swap": false,
+        "link_label": "Website rebuild checklist (PDF)",
+        "link_url": "/resources/website-rebuild-checklist"
       }
     },
     {

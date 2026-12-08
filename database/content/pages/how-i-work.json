@@ -102,14 +102,16 @@
         "eyebrow": "Stage 02 · Scope in writing",
         "title": "YOU KNOW WHAT\n*done* LOOKS LIKE.",
         "heading_level": "3",
-        "body": "A written scope: what's in, what's out, how it's tested and what done looks like. The timeline and price come with it, in the proposal. You sign off before anything is built.",
+        "body": "A written scope: what's in, what's out, how it's tested and what done looks like. The timeline and price come with it, in the proposal. You sign off before anything is built. Rebuilding a site? My free checklist has the questions to ask any developer before you agree a price.",
         "media": "card",
         "card_label": "A written scope covers",
         "card_title": "**01** What's in\n**02** What's out\n**03** How it's tested\n**04** What done looks like\n**05** The price, in the proposal",
         "card_text": "Signed off before anything is built",
         "background": "tinted",
         "panel": "none",
-        "swap": true
+        "swap": true,
+        "link_label": "Free website rebuild checklist",
+        "link_url": "/resources/website-rebuild-checklist"
       }
     },
     {

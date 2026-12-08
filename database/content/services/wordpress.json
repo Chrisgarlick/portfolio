@@ -192,6 +192,10 @@
             "answer": "Usually, yes. I start with an audit to find what's slowing it down, then fix the biggest causes first and measure the difference."
           },
           {
+            "question": "Should I rescue my WordPress site or rebuild it?",
+            "answer": "The audit usually settles it: what's underneath, and what the site needs to do next. My free rebuild checklist lists the signs that lean each way, and five questions that usually decide it."
+          },
+          {
             "question": "Do you use page builders?",
             "answer": "No. I build custom blocks, so you can edit content freely without the extra weight a page builder adds."
           },
@@ -200,7 +204,9 @@
             "answer": "It depends on the scope, so every project is priced in a proposal after a short call and a written scope."
           }
         ],
-        "background": "tinted"
+        "background": "tinted",
+        "link_label": "Rescue or rebuild: free checklist",
+        "link_url": "/resources/website-rebuild-checklist"
       }
     },
     {

@@ -5,6 +5,9 @@
 #   deploy/install-content.sh            services, then the articles in deploy/published-articles.txt, published
 #   deploy/install-content.sh <slug>...  just these articles, published
 #   deploy/install-content.sh --pages <slug>...  just these pages (e.g. privacy), published
+#   deploy/install-content.sh --services|--tools|--work <slug>...  the same for one service, tool or case
+#        study (e.g. --services wordpress, --tools site-audit, --work chrisgarlick-com); slugs are the entries'
+#        (the case study for work/kritano.json is kritano-website-audits)
 #   deploy/install-content.sh --resources <slug>...  just these free guides, published, with their
 #        Typeset layout (gitignored, so it goes up from this Mac, not from git)
 #
@@ -22,12 +25,13 @@ refresh() {
     echo "Done."
 }
 
-if [[ "${1:-}" == "--pages" ]]; then
-    shift; [[ $# -gt 0 ]] || { echo "Name the pages: --pages privacy terms"; exit 1; }
+# --pages, --services, --tools and --work: just these entries from that folder of database/content.
+case "${1:-}" in --pages|--services|--tools|--work)
+    folder="${1#--}"; shift; [[ $# -gt 0 ]] || { echo "Name them: --$folder <slug>..."; exit 1; }
     args=""; for s in "$@"; do args="$args --slug=$s"; done
-    echo "Pages ($*)..."; ssh "$SERVER" "$A site:install-content --only=pages --publish$args"
+    echo "$folder ($*)..."; ssh "$SERVER" "$A site:install-content --only=$folder --publish$args"
     refresh; exit 0
-fi
+esac
 
 if [[ "${1:-}" == "--resources" ]]; then
     shift; [[ $# -gt 0 ]] || { echo "Name the guides: --resources website-rebuild-checklist"; exit 1; }
