@@ -82,6 +82,10 @@
           },
           {
             "kind": "paragraph",
+            "text": "**Free guides (/resources).** When you ask for a guide, I keep your email address, your first name if you gave it, which guide and when, and the page you asked from. The form has a separate, unticked box for tips on websites and AI by email, no more than once a week. If you tick it, I also keep the version of the words you agreed to, when and on which page, so I can show what you said yes to. You get the guide either way. I log each download (which guide, which format and when). I don't keep your IP address or browser details with any of it."
+          },
+          {
+            "kind": "paragraph",
             "text": "**The free site audit (/tools/site-audit).** When you check a page, I record the address you checked, the scores, your IP address and the time, to stop abuse and improve the tool. I don't ask for your email. If you ask for the results by email or for the full Kritano report, I keep your email address with that audit."
           },
           {
@@ -176,6 +180,32 @@
               {
                 "cells": [
                   {
+                    "text": "A free guide you asked for"
+                  },
+                  {
+                    "text": "To send you the guide, and see which guides are downloaded"
+                  },
+                  {
+                    "text": "Legitimate interest, Article 6(1)(f)"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
+                    "text": "Tips by email (the box on a guide form)"
+                  },
+                  {
+                    "text": "To send tips on websites and AI, no more than once a week"
+                  },
+                  {
+                    "text": "Consent, Article 6(1)(a). Withdraw any time with the unsubscribe link in every email"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
                     "text": "Counting visits (CG Analytics)"
                   },
                   {
@@ -254,7 +284,7 @@
             "ordered": true,
             "items": [
               {
-                "text": "**Resend:** sends the emails (replies to your brief, audit results, the monthly email). US-based, under Standard Contractual Clauses."
+                "text": "**Microsoft (Microsoft 365):** sends the site's emails from hello@chrisgarlick.com (the guides, replies to your brief, audit results) and holds my mailbox, under Microsoft's Products and Services Data Protection Addendum, which covers any transfer outside the UK. The guide email isn't kept in my sent mail."
               },
               {
                 "text": "**DigitalOcean:** hosts the site, its database, CG Analytics and the server's logs in London. The server's logs hold IP addresses (see Security and server logs above)."
@@ -287,6 +317,12 @@
                 "text": "**The monthly email:** until you unsubscribe. After that I keep only your email address on a \"do not email\" list, so you're never added back by mistake."
               },
               {
+                "text": "**Free guides, box not ticked:** 90 days after the guide was last sent to you, then deleted automatically. Download counts stay, with nothing linking them to you."
+              },
+              {
+                "text": "**Free guides, box ticked:** until you unsubscribe or ask me to delete it. After you unsubscribe, the same 90 days applies, and I keep a coded (hashed) copy of your address on a \"do not email\" list so you aren't emailed again by mistake."
+              },
+              {
                 "text": "**Visit counts (CG Analytics):** your IP address is never stored, and the day's visitor code is deleted at the end of each day. Individual page views, with nothing linking them to you or to each other, 35 days; totals (such as page views per country), 25 months."
               },
               {
@@ -300,6 +336,9 @@
               },
               {
                 "text": "**Earlier /audit submissions:** as stated when you sent them: up to 24 months (7 years if you became a client)."
+              },
+              {
+                "text": "**Backups:** the site's database is backed up every night, encrypted, and each backup is kept for up to two months. Something deleted from the site can stay in a backup until that backup ages out, and is never restored from one except to recover the site."
               }
             ]
           },
@@ -406,7 +445,7 @@
           },
           {
             "kind": "paragraph",
-            "text": "Enter the email address you used. I'll send a link to it, and once you click it, I delete your briefs, messages, audit records and monthly email signup, and confirm by email when it's done."
+            "text": "Enter the email address you used. I'll send a link to it, and once you click it, I delete your briefs, messages, audit records, guide requests and monthly email signup, and confirm by email when it's done."
           }
         ]
       }

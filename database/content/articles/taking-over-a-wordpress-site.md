@@ -5,6 +5,7 @@ excerpt: "Inherited a WordPress site? The 12 checks I run in the first hour, in 
 answer: "If you've inherited a WordPress site, spend the first hour looking rather than fixing: make sure you can undo anything, then check versions, plugins, logins, wp-config.php, hosting, speed and the things that fail quietly. That's 12 checks, and 7 of them need nothing more than the WordPress dashboard and a browser."
 services:
   - wordpress
+download: website-rebuild-checklist
 featured_image:
   file: media/inherited-wordpress-site-desk.jpg
   alt: "A laptop on a desk at night showing the WordPress Site Health screen with five recommended improvements, next to a printed first-hour checklist of 12 checks."
@@ -161,6 +162,8 @@ By the end of the hour, these are the signals I weigh:
 | The content is right and the structure works | The site no longer matches what the business does |
 
 Neither is a failure. A rescue keeps what works and fixes what doesn't. A rebuild is worth it when the foundations cost more to prop up than to replace.
+
+If it's a rebuild, my free [website rebuild checklist](/resources/website-rebuild-checklist) covers the move itself: 28 checks from the first backup to the weeks after launch, so nothing that already works gets lost.
 
 When I rebuild, I use a plain theme built around the site's content, edited with custom Gutenberg blocks or ACF fields, whichever suits the people who'll update it. Forms, SEO, redirects, email, backups, caching and security come from one plugin of my own rather than a separate plugin for each. The code is the client's to keep, so the next person to take it over has an easier first hour.
 
