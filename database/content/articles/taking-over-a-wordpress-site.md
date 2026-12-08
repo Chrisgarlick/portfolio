@@ -19,7 +19,7 @@ You've been handed a WordPress site. Someone built it a few years ago and moved 
 
 The first thing most people want to do is press "Update all". Don't, yet. An update on a site you don't understand is how a slow site becomes a broken one, and on an inherited site you can't yet tell which plugin is holding up which page.
 
-So before I change anything on a site I've taken over, I spend an hour finding out what I've been handed. I look rather than fix. That hour decides whether the site needs a rescue or a rebuild, and it stops me breaking something I didn't know was there.
+So before I change anything on a site I take over, I spend an hour finding out what I've been handed. I look rather than fix. That hour decides whether the site needs a rescue or a rebuild, and it stops me breaking something I didn't know was there.
 
 Here are the checks, in the order I run them, with the dashboard route for each one, so you can run most of them yourself.
 
@@ -72,7 +72,7 @@ The plugin list says a lot about a site's history. A typical inherited site has 
 
 A nulled plugin is a premium plugin with its licence check stripped out, handed round for free on "free premium plugins" sites. It looks and works like the real thing, but it never gets security updates, and nulled plugins are a common way malware gets into WordPress sites. Treat any paid plugin without a licence as nulled until you know otherwise.
 
-![The WordPress Plugins screen on wp-base: four plugins, two of them inactive, and a notice that a new version of Secure Custom Fields is available.](/images/articles/taking-over-a-wordpress-site/wordpress-plugins-screen.webp)
+![The WordPress Plugins screen on wp-base: All (4), Active (2), Inactive (2), Update Available (1), then the four plugins, Akismet and Hello Dolly inactive, and a notice that a new version of Secure Custom Fields is available.](/images/articles/taking-over-a-wordpress-site/wordpress-plugins-screen.webp)
 
 *The Plugins screen on wp-base, the WordPress starter I build sites from. Even four plugins give you something to check: two inactive ones to remove, and an update waiting.*
 
@@ -129,28 +129,28 @@ None of these show on the home page, which is why they get missed. The table bel
 
 ## The first-hour checklist
 
-Where each check happens, and what good looks like. Seven of them (2, 3, 4, 5, 8, 10 and 11) need only the WordPress dashboard and a browser.
+Where each check happens, and what good looks like. Seven of them need only the WordPress dashboard and a browser.
 
-| # | Check | Where | What good looks like |
-|---|---|---|---|
-| 1 | A backup outside the server | Hosting account, backup plugin | Files and database, stored elsewhere, restored at least once |
-| 2 | WordPress, PHP, theme and plugin versions | Dashboard: Updates, Site Health | Written down; PHP still getting security fixes |
-| 3 | Abandoned, nulled, duplicate and inactive plugins | Dashboard: Plugins | Each one maintained, licensed, used, and the only one doing its job |
-| 4 | A page builder, and how much depends on it | Dashboard: Plugins, Pages | Known before anyone plans a redesign |
-| 5 | Administrator accounts and two-factor login | Dashboard: Users | Only people you know, no `admin`, two-factor on |
-| 6 | Hosting, domain, DNS and analytics logins | Your accounts and email | In the business's name, and you can log in |
-| 7 | `wp-config.php`, cron and file permissions | Server: SFTP or the host's file manager | Debug off, file editing off, salts set, cron running |
-| 8 | Security headers | Browser: developer tools | HSTS, X-Content-Type-Options and a Content-Security-Policy |
-| 9 | Hosting type and every caching layer | Hosting account, dashboard | One layer per job, written down |
-| 10 | Speed from real users | Browser: PageSpeed Insights | LCP, INP and CLS noted as the baseline |
-| 11 | A test through every form | Browser | Every message arrives, and not in spam |
-| 12 | Uptime monitoring, staging and cookie consent | Browser, hosting account | Something watching, a copy for updates, tracking waits for a yes |
+| Check | Where | What good looks like |
+|---|---|---|
+| A backup outside the server | Hosting account, backup plugin | Files and database, stored elsewhere, restored at least once |
+| WordPress, PHP, theme and plugin versions | Dashboard: Updates, Site Health | Written down; PHP still getting security fixes |
+| Abandoned, nulled, duplicate and inactive plugins | Dashboard: Plugins | Each one maintained, licensed, used, and the only one doing its job |
+| A page builder, and how much depends on it | Dashboard: Plugins, Pages | Known before anyone plans a redesign |
+| Administrator accounts and two-factor login | Dashboard: Users | Only people you know, no `admin`, two-factor on |
+| Hosting, domain, DNS and analytics logins | Your accounts and email | In the business's name, and you can log in |
+| `wp-config.php`, cron and file permissions | Server: SFTP or the host's file manager | Debug off, file editing off, salts set, cron running |
+| Security headers | Browser: developer tools | HSTS, X-Content-Type-Options and a Content-Security-Policy |
+| Hosting type and every caching layer | Hosting account, dashboard | One layer per job, written down |
+| Speed from real users | Browser: PageSpeed Insights | LCP, INP and CLS noted as the baseline |
+| A test through every form | Browser | Every message arrives, and not in spam |
+| Uptime monitoring, staging and cookie consent | Browser, hosting account | Something watching, a copy for updates, tracking waits for a yes |
 
 For the parts anyone can see from outside, such as titles, headings, accessibility and speed, [my free site audit](/tools/site-audit) scores a page in about 30 seconds. [Kritano](/work/kritano-website-audits), the audit tool I built, runs the full set of checks across a whole site.
 
 ## Rescue or rebuild?
 
-After an hour I usually have a good sense of which way it goes. These are the signals I weigh:
+By the end of the hour, these are the signals I weigh:
 
 | Leans towards rescue | Leans towards rebuild |
 |---|---|

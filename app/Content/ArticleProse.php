@@ -82,6 +82,14 @@ final class ArticleProse
                 case 'figure':
                     self::addClass($node, 'kit-prose-figure');
                     break;
+                case 'div':
+                    // cg-cms renders a table already wrapped (prose-table-wrap):
+                    // give the wrapper kit's table class, or the table goes unstyled.
+                    if (str_contains(' '.$node->getAttribute('class').' ', ' prose-table-wrap ')) {
+                        self::addClass($node, 'kit-prose-table');
+                        $node->setAttribute('tabindex', '0');
+                    }
+                    break;
                 case 'img':
                     $figure = self::wrap($doc, $node, 'figure', 'kit-prose-figure');
                     $figure->setAttribute('data-size', 'normal');

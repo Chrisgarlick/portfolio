@@ -181,6 +181,13 @@ it('sets article titles the way the design does', function (): void {
         ->and(ArticleProse::displayTitle('No colon here', true))->toBe('NO COLON HERE');
 });
 
+it('styles a table cg-cms has already wrapped as kit prose', function (): void {
+    $html = ArticleProse::html('<div class="prose-table-wrap"><table><tr><th>A</th></tr><tr><td>1</td></tr></table></div>');
+
+    expect($html)->toContain('class="prose-table-wrap kit-prose-table"')
+        ->and($html)->toContain('tabindex="0"');
+});
+
 it('gives an article image from public/ its width and height, and lazy-loads it', function (): void {
     $html = ArticleProse::html('<p><img src="/images/articles/taking-over-a-wordpress-site/first-hour-checklist.webp" alt="The checklist"></p><p><img src="https://example.com/x.png" alt="Elsewhere"></p>');
 
