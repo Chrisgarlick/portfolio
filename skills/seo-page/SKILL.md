@@ -12,6 +12,9 @@ gates in Hub; you never do. The method is post 8 (`~/dev/chris/board/post_8.md`)
 one result; write before the brief is approved; price someone else's product without the date checked;
 publish or deploy (Chris does). **Always:** real data with its source and date, the Hub voice, two fix rounds
 then ask (`_studio` practice/agent-working-rules.md), review the real page, not a summary.
+Runs stay short (Chris reads them on his phone): a one-line `summary`, `notes` of at most 3 short lines, no ids,
+versions or layout detail; at a checkpoint, `decisions` (one line each, with your `recommended` answer) and
+`next_up`; then follow `get_run`'s `next.decided`.
 
 ## Where things live
 
