@@ -256,6 +256,10 @@
                 "url": "/tools/site-audit"
               },
               {
+                "label": "Free guides",
+                "url": "/resources"
+              },
+              {
                 "label": "Start a project",
                 "url": "/start"
               },

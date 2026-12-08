@@ -56,6 +56,18 @@ it('lists only the free guides on /resources, not the old AI resources', functio
         ->assertDontSee('professional services firms');
 });
 
+it('links the free guides from every kit footer, after the free site audit', function (): void {
+    $files = glob(database_path('content/{pages,services,tools,work}/*.json'), GLOB_BRACE) ?: [];
+
+    foreach ($files as $file) {
+        $json = (string) file_get_contents($file);
+
+        expect(preg_match('/"label": "Free site audit",\s*"url": "\/tools\/site-audit"\s*\},\s*\{\s*"label": "Free guides",\s*"url": "\/resources"/', $json))->toBe(1, basename($file));
+    }
+
+    expect($files)->not->toBeEmpty();
+});
+
 it('404s a detail page with no entry behind it', function (string $url): void {
     $this->get($url)->assertNotFound();
 })->with(['/work/nothing', '/tools/nothing', '/resources/nothing', '/article/nothing', '/for/nothing']);

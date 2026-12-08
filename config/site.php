@@ -62,6 +62,7 @@ return [
         ['href' => '/work/kritano-website-audits', 'label' => 'Kritano'],
         ['href' => '/article', 'label' => 'Articles'],
         ['href' => '/tools/site-audit', 'label' => 'Site audit'],
+        ['href' => '/resources', 'label' => 'Free guides'],
         ['href' => '/about', 'label' => 'About'],
         ['href' => '/contact', 'label' => 'Contact'],
     ],
