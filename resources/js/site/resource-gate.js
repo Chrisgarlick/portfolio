@@ -26,12 +26,12 @@ export function initResourceGate() {
     const picker = document.getElementById('picker-container');
 
     // The picker's plain links (authorised by the cg_lead cookie) are only
-    // filled in here, so a crawler never follows one and gets a 401.
-    document.querySelectorAll('[data-format-picker] a[data-href]').forEach((link) => {
-        link.setAttribute('href', link.getAttribute('data-href'));
-    });
-
+    // filled in when this device has given an email and the picker shows,
+    // so a crawler never follows one and gets a 401.
     if (gate && picker && hasLeadFlag()) {
+        picker.querySelectorAll('a[data-href]').forEach((link) => {
+            link.setAttribute('href', link.getAttribute('data-href'));
+        });
         gate.classList.add('hidden');
         picker.classList.remove('hidden');
     }
