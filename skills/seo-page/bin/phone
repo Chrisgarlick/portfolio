@@ -53,6 +53,16 @@ if (!url || !out) {
       .slice(0, 10)
       .map((el) => el.tagName.toLowerCase() + (typeof el.className === "string" && el.className.trim() ? "." + el.className.trim().split(/\s+/).join(".") : ""));
   });
+  // Scroll to the bottom and back, as a reader would, so lazy images below the first screen load
+  // before the full-page shot (otherwise they show as empty boxes).
+  await page.evaluate(async () => {
+    for (let y = 0; y < document.documentElement.scrollHeight; y += 600) {
+      window.scrollTo(0, y);
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    window.scrollTo(0, 0);
+  });
+  await page.waitForLoadState("networkidle");
   await page.screenshot({ path: out, fullPage: true });
   await browser.close();
   console.log(`saved ${out}`);
