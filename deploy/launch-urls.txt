@@ -45,7 +45,7 @@
 /industries/ai-for-agencies 301 /article/agency-workflows-automate-first
 /industries/ai-for-law-firms 301 /article/ai-client-intake-law-firms
 /privacy 200
-/resources 301 /article
+/resources 200
 /resources/5-ai-tools-tradespeople-2026 301 /article/5-ai-tools-tradespeople-2026
 /resources/ai-stack-under-two-hours-a-day 301 /article/solo-operator-ai-stack
 /resources/freelancers-ai-proposal-pack 301 /article/ai-proposal-pack-freelancers

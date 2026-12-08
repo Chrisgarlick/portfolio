@@ -122,6 +122,15 @@ it('removes the imported /start redirect: /start is the brief now', function ():
     expect(Redirect::query()->where('from', '/start')->exists())->toBeFalse();
 });
 
+it('removes the old /resources redirect: /resources lists the free guides now', function (): void {
+    Redirect::query()->create(['from' => '/resources', 'to' => '/article', 'status' => 301, 'match_type' => 'exact', 'force' => true]);
+
+    $this->artisan('site:consolidate', ['--skip-checks' => true])->assertSuccessful();
+
+    expect(Redirect::query()->where('from', '/resources')->exists())->toBeFalse();
+    $this->get('/resources')->assertOk();
+});
+
 it('changes nothing on a dry run', function (): void {
     $old = retiredPage('industries');
 

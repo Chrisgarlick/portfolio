@@ -39,7 +39,8 @@ use Throwable;
  *
  * It also removes the imported redirects for addresses that are pages again
  * (REMOVE_REDIRECTS): /start went to the site audit until the brief was
- * built, and a forced redirect would still win over the new page.
+ * built, and /resources to the writing until the free guides came, and a
+ * forced redirect would still win over the new page.
  *
  * Resources stay published: the gate on the article posts the resource's
  * slug, and /resources/{slug}/thanks must keep working for links in emails
@@ -82,10 +83,10 @@ final class ConsolidateSiteCommand extends Command
         '/diagnostic' => ['/contact', 301],
         '/tools' => ['/tools/site-audit', 301],
 
-        // The resource index goes; each resource page redirects to the article
-        // that now carries its download (RESOURCE_HOMES, below). This one has
-        // no matching article and no search traffic, so it goes to the list.
-        '/resources' => ['/article', 301],
+        // Each old resource page redirects to the article that now carries its
+        // download (RESOURCE_HOMES, below). This one has no matching article
+        // and no search traffic, so it goes to the list. /resources itself is
+        // a page again (REMOVE_REDIRECTS): the free guides, from December 2026.
         '/resources/one-framework-six-months-of-content' => ['/article', 301],
 
         // Work: Kritano searches land on the old case study, so it points at
@@ -96,7 +97,7 @@ final class ConsolidateSiteCommand extends Command
     ];
 
     /** @var array<int, string> Redirects to delete: these addresses are pages again. */
-    public const REMOVE_REDIRECTS = ['/start'];
+    public const REMOVE_REDIRECTS = ['/start', '/resources'];
 
     /** @var array<string, array<int, string>> collection => slugs */
     public const RETIRE = [

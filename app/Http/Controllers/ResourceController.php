@@ -13,15 +13,19 @@ use Illuminate\Support\Facades\Cache;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 
 /**
- * /resources: the gated downloads, ported from resources/*.astro.
+ * /resources: the free guides, and each guide's page.
+ *
+ * A guide is a resource with an answer passage (database/content/resources,
+ * installed with deploy/install-content.sh --resources): it is listed on
+ * /resources and gets the Nightfolio page. The older AI resources have none;
+ * their pages redirect to the articles that carry their downloads now
+ * (site:consolidate), so they are never listed.
  *
  * The gate behind each page (lead capture, signed download links, Typeset
  * rendering) is ResourceGateController.
  */
 final class ResourceController extends Controller
 {
-    public const SECTORS = ['All', 'Legal', 'Accountancy', 'Agency'];
-
     public function __construct(
         private readonly CacheContext $cacheContext,
         private readonly CollectionVersion $versions,
@@ -31,27 +35,37 @@ final class ResourceController extends Controller
     {
         $this->cacheContext->registerCollection('resource');
 
-        $resources = Cache::remember(
-            $this->versions->key('resource', 'index'),
+        $guides = Cache::remember(
+            $this->versions->key('resource', 'guides-v1'),
             now()->addHours(6),
             fn (): array => Entry::query()
                 ->collection('resource')
                 ->published()
-                ->orderByDesc('created_at')
+                ->orderBy('sort_order')
+                ->orderByDesc('published_at')
                 ->orderByDesc('id')
                 ->limit(100)
                 ->get()
+                ->filter(fn (Entry $resource): bool => self::isGuide($resource))
                 ->map(fn (Entry $resource): array => [
                     'title' => $resource->title,
-                    'slug' => $resource->slug,
+                    'display_title' => (string) ($resource->value('display_title') ?: $resource->title),
                     'url' => $resource->url(),
                     'summary' => (string) $resource->value('summary', ''),
-                    'sector' => (string) $resource->value('sector', 'All'),
+                    'preview' => (string) $resource->value('preview_image', ''),
+                    'preview_alt' => (string) $resource->value('preview_alt', ''),
                 ])
+                ->values()
                 ->all(),
         );
 
-        return view('resources.index', ['resources' => $resources, 'sectors' => self::SECTORS]);
+        $chrome = KitPage::chrome();
+
+        if ($chrome !== null) {
+            $this->cacheContext->registerEntry($chrome['entry']);
+        }
+
+        return view('resources.kit-index', ['guides' => $guides, 'chrome' => $chrome]);
     }
 
     public function show(string $slug): View
@@ -69,7 +83,7 @@ final class ResourceController extends Controller
         // resources keep their template.
         $chrome = KitPage::chrome();
 
-        if (trim((string) $resource->value('answer', '')) !== '') {
+        if (self::isGuide($resource)) {
             if ($chrome !== null) {
                 $this->cacheContext->registerEntry($chrome['entry']);
             }
@@ -83,5 +97,11 @@ final class ResourceController extends Controller
             'resource' => $resource,
             'sectorLabel' => $sector !== '' && $sector !== 'All' ? $sector : null,
         ]);
+    }
+
+    /** A free guide: a resource with an answer passage under its title. */
+    private static function isGuide(Entry $resource): bool
+    {
+        return trim((string) $resource->value('answer', '')) !== '';
     }
 }

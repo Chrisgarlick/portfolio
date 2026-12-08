@@ -95,7 +95,7 @@
                 <div>
                     <p class="kit-article-author-name">Chris Garlick</p>
                     <p class="kit-article-author-text">I'm a web developer in the North East, working with businesses across the UK. I rebuilt this site on Laravel and <a href="/work/cg-cms">cg-cms</a>, the CMS I built, and kept all 79 of its URLs working. I also built <a href="/work/kritano-website-audits">Kritano</a>, which audits a site before I change it.</p>
-                    <p class="kit-article-author-links"><a href="/about">More about me</a><a href="/how-i-work">How I work</a></p>
+                    <p class="kit-article-author-links"><a href="/about">More about me</a><a href="/how-i-work">How I work</a><a href="/resources">All free guides</a></p>
                 </div>
             </aside>
         </div>

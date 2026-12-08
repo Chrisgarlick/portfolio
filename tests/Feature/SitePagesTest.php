@@ -41,9 +41,20 @@ it('serves every collection listing and detail page', function (string $collecti
 })->with([
     'project' => ['project', '/work', '/work/the-entry', ['disclosure' => 'named', 'summary' => 'Built it.']],
     'tool' => ['tool', '/tools', '/tools/the-entry', ['category' => 'SEO', 'description' => 'Checks things.']],
-    'resource' => ['resource', '/resources', '/resources/the-entry', ['sector' => 'Legal', 'summary' => 'A guide.']],
+    'resource' => ['resource', '/resources', '/resources/the-entry', ['summary' => 'A guide.', 'answer' => 'A free guide in two sentences.']],
     'article' => ['article', '/article', '/article/the-entry', ['excerpt' => 'x', 'body' => tiptapParagraph('Body.')]],
 ]);
+
+it('lists only the free guides on /resources, not the old AI resources', function (): void {
+    publish('resource', 'a-free-guide', 'A free guide', ['summary' => 'Twelve checks.', 'answer' => 'A guide that answers its question.', 'display_title' => 'A *free guide*']);
+    publish('resource', 'an-old-download', 'An old AI download', ['sector' => 'Legal', 'summary' => 'For law firms.']);
+
+    $this->get('/resources')->assertOk()
+        ->assertSee('<a class="kit-guide-link" href="/resources/a-free-guide">A <em>free guide</em></a>', false)
+        ->assertSee('Get the free guide')
+        ->assertDontSee('An old AI download')
+        ->assertDontSee('professional services firms');
+});
 
 it('404s a detail page with no entry behind it', function (string $url): void {
     $this->get($url)->assertNotFound();
