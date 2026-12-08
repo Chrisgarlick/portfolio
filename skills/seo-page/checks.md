@@ -78,8 +78,7 @@ curl -s -A "Mozilla/5.0 (compatible; Googlebot/2.1)" http://portfolio.test/<path
 rawcheck fetches as Googlebot, and prints PASS, FAIL or LOOK for: status, indexable, content in the raw HTML,
 one H1, title length and keyword first, self canonical, hreflang, JSON-LD parses, the answer passage (first
 real paragraph after the H1), internal links out, in the sitemap (it follows a sitemap index), and with
-`--links-in` the links to the page from `database/content` and their anchors. It only greps Markdown links:
-a link in a page's JSON blocks (`"url": "/services/..."`) needs `grep -rn '"/<path>"' database/content` too.
+`--links-in` the links to the page from `database/content` and their anchors: Markdown links, and kit sections' link_label and link_url in the JSON pages (not the header or footer).
 
 ## 4. Links in (before the page goes live)
 

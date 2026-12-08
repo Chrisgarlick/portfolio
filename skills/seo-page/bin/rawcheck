@@ -12,6 +12,7 @@ anchors can be checked before the page is live.
 
 The fallback when Kritano can't run; it's also the quick check after a deploy.
 """
+import glob
 import json
 import os
 import re
@@ -162,6 +163,9 @@ def main():
         if "<sitemapindex" in sm:  # an index: read each sitemap it lists
             subs, locs = locs, []
             for sub in subs:
+                # The index names the canonical domain; read this origin's copy (a local check
+                # must see the local sitemaps, not the live ones).
+                sub = origin + urllib.parse.urlparse(sub).path
                 locs += re.findall(r"<loc>([^<]+)</loc>", fetch(sub)[3])
         insm = any(urllib.parse.urlparse(l).path.rstrip("/") == u.path.rstrip("/") for l in locs)
         res("PASS" if insm else "FAIL", f"in the sitemap ({len(locs)} URLs in {origin}/sitemap.xml)")
@@ -177,6 +181,27 @@ def main():
         except OSError:
             hits = []
         anchors = [re.search(r"\[([^]]+)\]", h).group(1) for h in hits if re.search(r"\[([^]]+)\]", h)]
+        # Kit pages' links in their JSON blocks: a section's link_label/link_url (never the
+        # header or footer, which don't count as links in).
+        for jf in sorted(glob.glob("database/content/*/*.json")):
+            try:
+                blocks = json.load(open(jf, encoding="utf-8")).get("content", [])
+            except (OSError, ValueError, AttributeError):
+                continue
+            def walk(node):
+                if isinstance(node, dict):
+                    url = str(node.get("link_url", "")).split("#")[0].rstrip("/")
+                    if url == path and node.get("link_label"):
+                        hits.append(f"{jf}: [{node['link_label']}]({node['link_url']})")
+                        anchors.append(node["link_label"])
+                    for v in node.values():
+                        walk(v)
+                elif isinstance(node, list):
+                    for v in node:
+                        walk(v)
+            for b in blocks:
+                if isinstance(b, dict) and b.get("type") not in ("kit-header", "kit-footer"):
+                    walk(b)
         res("PASS" if len(hits) >= 3 else "FAIL", f"links in from the content sources: {len(hits)} (want 3 to 5)", "\n       ".join(hits))
         res("LOOK", f"anchors in: {anchors}; each anchor must point only at this page (grep the anchor across database/content)")
 
