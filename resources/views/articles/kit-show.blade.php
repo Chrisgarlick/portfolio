@@ -13,6 +13,9 @@
 @php
     $kitMode = 'day';
     $excerpt = (string) $article->value('excerpt', '');
+    // The answer passage, when there is one, takes the excerpt's place under
+    // the title: the first paragraph after the h1 in the raw HTML.
+    $answer = trim((string) $article->value('answer', ''));
     $body = \App\Content\ArticleProse::html($article->html('body'));
     // A long read gets its sections listed up front; a short one doesn't need it.
     $contents = \App\Content\ArticleProse::contents($body);
@@ -45,9 +48,12 @@
                 'title' => \App\Content\ArticleProse::displayTitle($article->title),
                 'title_size' => 'normal',
                 'heading_level' => '1',
-                'lede' => $excerpt,
+                'lede' => $answer === '' ? $excerpt : '',
             ]])
             <div class="kit-container">
+                @if ($answer !== '')
+                    <p class="kit-hero-lede kit-article-answer">{{ $answer }}</p>
+                @endif
                 <p class="kit-article-byline">
                     <span class="kit-article-author-name">Chris Garlick</span>
                     <span class="kit-article-meta">

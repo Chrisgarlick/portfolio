@@ -2,6 +2,7 @@
 title: "The 3 Workflows Every Agency Should Automate First"
 slug: agency-workflows-automate-first
 excerpt: "The three workflows every agency should automate first are client reporting, content production, and onboarding. Here's how to build them properly."
+answer: "Automate client reporting first, then content production, then client onboarding: they take the most repeatable hours and give the clearest return. Reporting alone can drop from 2 days per client a month to 30 minutes, with your team reviewing an AI-written draft before it goes out."
 services:
   - ai
 download: zero-team-agency-playbook

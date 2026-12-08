@@ -2,6 +2,7 @@
 title: "The Solo Operator AI Stack: Run a One-Person Business on Two Hours of Admin a Day"
 slug: solo-operator-ai-stack
 excerpt: "The exact solo operator AI stack for running a one-person business in under two hours of admin a day. Four workflows, the rollout order, and where it breaks."
+answer: "The solo operator AI stack is four workflows: a voice note turned into a week of content, an automatic review request after every job, a case study from a five-minute debrief, and one SEO blog post a month. Build them in that order, one at a time, and the growth work takes about ten minutes on a Monday, fifteen minutes per finished job and a couple of hours a month."
 services:
   - ai
 download: ai-stack-under-two-hours-a-day

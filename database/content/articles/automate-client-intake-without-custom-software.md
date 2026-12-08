@@ -2,6 +2,7 @@
 title: "How to Automate Client Intake Without Custom Software"
 slug: automate-client-intake-without-custom-software
 excerpt: "Custom software is the wrong first move for 80% of client-intake problems. Here is the three-tool stack that replaces most of it, and the two weeks of data that tells you whether you actually need custom."
+answer: "Most client intake can be automated with three off-the-shelf tools: an AI model such as Claude or ChatGPT for the writing, Zapier or Make to move the data, and one place where every lead's record lives. Build it in an afternoon, start with the acknowledgement reply, and run it for a fortnight, measuring lead-to-reply time, before deciding whether you need custom software at all."
 services:
   - ai
 seo_title: "How to Automate Client Intake Without Custom Software"

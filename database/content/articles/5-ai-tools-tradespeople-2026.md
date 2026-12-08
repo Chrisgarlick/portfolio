@@ -2,6 +2,7 @@
 title: "5 AI Tools Every UK Tradesperson Should Use in 2026"
 slug: 5-ai-tools-tradespeople-2026
 excerpt: "Five AI tools UK plumbers, electricians and builders are using to handle the marketing without an agency. All phone-friendly, under £120 a month total, set up in an afternoon."
+answer: "The five tools are Submagic for before-and-after Reels, the ChatGPT app for voice-drafted posts and quotes, Localo for your Google Business Profile, NiceJob for chasing reviews, and Make.com with ChatGPT for quote follow-ups. Roll them out one a week, starting with your Google Business Profile, and the whole stack costs roughly £40 to £120 a month."
 services:
   - ai
 download: 5-ai-tools-tradespeople-2026

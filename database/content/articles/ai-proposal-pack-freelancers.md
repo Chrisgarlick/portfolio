@@ -2,6 +2,7 @@
 title: "The AI Proposal Pack for UK Freelancers: Win More, Write Less"
 slug: ai-proposal-pack-freelancers
 excerpt: "Stop writing proposals on Friday nights. The AI proposal pack that turns a brief into a sent proposal the same day, in your voice. A practical guide for UK freelancers."
+answer: "An AI proposal pack is four parts you set up once: proposal templates you clone, a brief-to-proposal prompt that drafts about 80% in your voice, a follow-up sequence and an onboarding kit. Start by stripping your last winning proposal into a template, and every proposal after the first takes about ten minutes instead of three to four hours."
 services:
   - ai
 download: freelancers-ai-proposal-pack

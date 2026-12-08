@@ -2,6 +2,7 @@
 title: "The AI Implementation Playbook for Service Businesses"
 slug: the-ai-implementation-playbook-for-service-businesses
 excerpt: "The complete guide to AI implementation for professional service firms. What it costs, how long it takes, what goes wrong, and how to do it properly. No jargon, no hype."
+answer: "AI implementation for a service business means automating the repetitive workflows that cost the most time, such as document drafting, client onboarding or data entry, with a fixed-fee build and a monthly retainer to keep it running. It takes five steps (audit your workflows, prioritise by impact, design, build, then deploy and improve), and a single-workflow build typically takes 4 to 8 weeks."
 services:
   - ai
 download: prompt-library-for-professional-services

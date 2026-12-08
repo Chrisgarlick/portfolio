@@ -207,6 +207,13 @@ return [
             Field::slug('slug')->from('title'),
             Field::richText('body')->lint(['no-em-dash', 'no-html-entities']),
             Field::textarea('excerpt')->maxLength(300),
+            // The answer passage: two sentences under the title that answer
+            // the article's question on their own, with a step or a number.
+            // Shown in place of the excerpt under the h1 (the excerpt stays
+            // the listing text and meta description), so it is the first
+            // paragraph in the raw HTML, where AI answers and snippets look.
+            Field::textarea('answer')->maxLength(400)
+                ->help('Two sentences under the title that answer the article\'s question on their own, with a step or a number. Shown instead of the excerpt.'),
             Field::media('featured_image')->requireAlt()->preset('article-hero'),
             Field::datetime('published_at')->nullable(),
 

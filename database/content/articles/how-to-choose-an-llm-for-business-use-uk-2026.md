@@ -2,6 +2,7 @@
 title: "How to Choose an LLM for Business Use (UK 2026)"
 slug: how-to-choose-an-llm-for-business-use-uk-2026
 excerpt: "How to choose an LLM for business use in 2026. Honest trade-offs across Claude, GPT-5, Gemini, and open-source. When closed wins, when open wins, why."
+answer: "For most UK SMEs running under 10 million tokens a month, use a frontier API as the daily driver (Claude Sonnet 4.6 is the safest default) with a cheaper model for high-volume bulk tasks. If you handle regulated data or process more than 50 million tokens a month, self-hosted open-source models on UK or EU infrastructure are increasingly the better choice."
 services:
   - ai
 download: llm-cheat-sheet-2026

@@ -2,6 +2,7 @@
 title: "What is RAG? Retrieval-Augmented Generation Explained (UK Edition)"
 slug: what-is-rag-retrieval-augmented-generation-explained-uk-edition
 excerpt: "What is RAG? A plain-English UK guide to retrieval-augmented generation. How it works, why it cuts hallucinations, what it costs, and when to use it."
+answer: "RAG answers a question in three steps: it retrieves the most relevant chunks of your own documents, adds them to the question as context, and asks the language model to write the answer from them. Because the model summarises your documents instead of recalling its training, it cuts hallucination rates by 30 to 70%, and a single-purpose UK build typically costs £15,000 to £40,000."
 services:
   - ai
 seo_title: "What is RAG? Retrieval-Augmented Generation Explained"

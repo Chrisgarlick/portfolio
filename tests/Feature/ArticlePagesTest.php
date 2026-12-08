@@ -180,3 +180,31 @@ it('sets article titles the way the design does', function (): void {
         ->and(ArticleProse::displayTitle('Caching: fast', true, false))->toBe('CACHING: *fast*')
         ->and(ArticleProse::displayTitle('No colon here', true))->toBe('NO COLON HERE');
 });
+
+it('puts the answer passage under the title, in place of the excerpt, in the raw HTML', function (): void {
+    $this->artisan('site:install-content', ['--only' => ['articles'], '--publish' => true, '--slug' => ['zapier-vs-custom-ai']])->assertSuccessful();
+    $article = Entry::query()->collection('article')->where('slug', 'zapier-vs-custom-ai')->firstOrFail();
+    $answer = (string) $article->value('answer');
+
+    expect($answer)->toStartWith('Keep Zapier if you run fewer than about 5,000 tasks a month');
+
+    $html = $this->get('/article/zapier-vs-custom-ai')->assertOk()->getContent();
+    $h1 = strpos($html, '</h1>');
+    $firstParagraph = strpos($html, '<p', $h1);
+
+    // The answer is the first paragraph after the h1; the excerpt isn't shown
+    // on the page, though it stays the meta description.
+    expect(substr($html, $firstParagraph, 200))->toContain('kit-article-answer')
+        ->and($html)->toContain(e($answer))
+        ->and(substr_count($html, '<p class="kit-hero-lede"'))->toBe(0);
+});
+
+it('installs every article brought over from the live site, each with an answer passage', function (): void {
+    $this->artisan('site:install-content', ['--only' => ['articles'], '--publish' => true])->assertSuccessful();
+
+    $published = Entry::query()->collection('article')->where('status', 'published')->get();
+
+    expect($published)->toHaveCount(22) // the 21 live articles and the WordPress takeover article
+        ->and($published->filter(fn (Entry $entry): bool => trim((string) $entry->value('answer')) === '')->pluck('slug')->all())
+        ->toBe(['taking-over-a-wordpress-site']);
+});

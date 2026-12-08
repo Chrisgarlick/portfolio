@@ -2,6 +2,7 @@
 title: "AI Client Onboarding Automation for UK Accountancy Firms"
 slug: ai-client-onboarding-accountancy-uk
 excerpt: "Manual client onboarding eats 110 minutes per client. How UK accountancy firms automate it with AI, and what still needs a human."
+answer: "AI client onboarding chases the documents, runs the ID, AML, sanctions and PEP checks and drafts the engagement letter, cutting around 110 minutes of work spread over a week to about 15 minutes in one session. The risk assessment and the decision to take the client on stay with a qualified person."
 services:
   - ai
 seo_title: "AI Client Onboarding Automation for UK Accountancy Firms"

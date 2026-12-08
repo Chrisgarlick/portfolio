@@ -2,6 +2,7 @@
 title: "AI client intake for law firms: from enquiry to matter open"
 slug: ai-client-intake-law-firms
 excerpt: How law firms automate client intake with AI, from the first enquiry to an open matter, with a fee-earner approving every step that matters.
+answer: "AI client intake takes a law firm from enquiry to open matter by sending the first reply, capturing the details once, preparing the conflict check, chasing ID, drafting the engagement letter and setting up the matter. The eight manual steps become two or three moments where a fee-earner reviews and approves, and nothing goes out without a person deciding."
 services:
   - ai
 seo_title: Law firm client intake automation with AI

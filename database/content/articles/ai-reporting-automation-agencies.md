@@ -2,6 +2,7 @@
 title: "AI Reporting Automation for UK Marketing Agencies: What Actually Works in 2026"
 slug: ai-reporting-automation-agencies
 excerpt: "AI reporting automation for UK marketing agencies, broken down honestly. The four-layer stack, the honest trade-off on off-the-shelf AI summaries, and what an 8-account-manager agency actually recovers."
+answer: "AI reporting automation pulls each client's data, joins it into one view, writes the commentary with a language model and delivers it as a PDF, dashboard or Slack summary. Start with one pilot client: keep AgencyAnalytics or Databox for the data, add a commentary layer that writes from a checked fact pack, run it beside the real report for a month, then roll it out to five more clients."
 services:
   - ai
 seo_title: "AI Reporting Automation for UK Marketing Agencies (2026)"

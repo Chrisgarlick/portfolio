@@ -2,6 +2,7 @@
 title: "Replacing Manual Data Entry with AI Agents: A Practical Guide"
 slug: replacing-manual-data-entry-with-ai-agents
 excerpt: "Manual data entry got automatable in 2024, vision-capable LLMs plus structured-output mode is the unlock. Here's the four-stage pattern that actually works, and where it still doesn't."
+answer: "AI can now take over manual data entry in four stages: write the schema first, read the document with the right tool, extract the fields with a model in structured-output mode, then validate the result and send anything uncertain to a person. At a six-person bookkeeping practice, that cut staff time on supplier invoices from about 50 hours a month to about 10."
 services:
   - ai
 seo_title: "Replacing Manual Data Entry with AI Agents, Practical Guide"

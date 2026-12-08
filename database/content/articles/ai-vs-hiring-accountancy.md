@@ -2,6 +2,7 @@
 title: "AI vs Hiring: The Real Cost for UK Accountancy Firms"
 slug: ai-vs-hiring-accountancy
 excerpt: "AI vs hiring for UK accountancy firms: a real cost comparison. What a new hire actually costs, what automation costs, and which one to pick."
+answer: "For repetitive admin, AI is far cheaper than a hire: a newly qualified accountant on £55,000 costs around £65,000 to £67,000 in year one, while automating the same admin typically costs a few thousand pounds to build plus tens to low hundreds a month. List what's eating the hours, automate the rules-based admin first, then decide whether you still need the hire."
 services:
   - ai
 seo_title: "AI vs Hiring: The Real Cost for UK Accountancy Firms"

@@ -1706,6 +1706,17 @@ body.kit-page::before {
 .kit-article-opener .kit-section-hero {
   padding-block-end: 1.5rem;
 }
+/* The answer passage, in the standfirst's place when an article has one. */
+.kit-article-answer {
+  margin: 0 0 1.5rem;
+  max-inline-size: 40rem;
+  color: var(--kit-fg);
+}
+@media (max-width: 48rem) {
+  .kit-article-answer {
+    font-size: var(--kit-text-lg);
+  }
+}
 .kit-article-byline {
   display: flex;
   flex-wrap: wrap;

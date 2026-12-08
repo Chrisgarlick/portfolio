@@ -2,6 +2,7 @@
 title: "51% of Code on GitHub is AI-Generated. That Should Worry You."
 slug: 51-of-code-on-github-is-ai-generated-that-should-worry-you
 excerpt: "Over half of GitHub code is now AI-generated, but 45% of it ships with known security flaws. The productivity story is hiding a security crisis."
+answer: "Yes: 45% of AI-generated code ships with known security flaws, and the vulnerabilities traced to it rose from 6 in January 2026 to 35 in March. Treat every AI-written change like a junior developer's pull request, add automated security scanning to your CI pipeline, and never let AI handle authentication or input validation without a manual review."
 services:
   - ai
 seo_title: "51% of GitHub Code is AI-Generated - The Security Risk"

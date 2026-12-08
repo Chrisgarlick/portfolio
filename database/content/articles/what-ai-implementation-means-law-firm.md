@@ -2,6 +2,7 @@
 title: "What AI Implementation Actually Means for a Law Firm"
 slug: what-ai-implementation-means-law-firm
 excerpt: "AI implementation for law firms means automating document drafting, client intake, and compliance prep - not installing chatbots. Here's what it actually looks like in practice."
+answer: "For a law firm, AI implementation means automating the three workflows where the hours go, document drafting, client intake and onboarding, and compliance document preparation, in the systems you already use. It runs in four phases, a workflow audit, choosing the highest-impact workflows, the build, then deploying and refining, and the first build typically takes 4 to 8 weeks."
 services:
   - ai
 seo_title: "What AI Implementation Actually Means for a Law Firm"
