@@ -9,7 +9,8 @@
  *
  * Submitting posts JSON to /api/resources/request, including the FormGuard
  * fields rendered into the form, then follows the signed redirect to the
- * thanks page.
+ * thanks page. Without JavaScript the form posts itself and the server
+ * answers with a 303 to the same page.
  */
 function hasLeadFlag() {
     return document.cookie.split(';').some((cookie) => cookie.trim().startsWith('cg_lead_flag='));
@@ -23,6 +24,12 @@ function push(event) {
 export function initResourceGate() {
     const gate = document.getElementById('gate-container');
     const picker = document.getElementById('picker-container');
+
+    // The picker's plain links (authorised by the cg_lead cookie) are only
+    // filled in here, so a crawler never follows one and gets a 401.
+    document.querySelectorAll('[data-format-picker] a[data-href]').forEach((link) => {
+        link.setAttribute('href', link.getAttribute('data-href'));
+    });
 
     if (gate && picker && hasLeadFlag()) {
         gate.classList.add('hidden');
@@ -55,7 +62,7 @@ export function initResourceGate() {
 
         const data = new FormData(form);
         const payload = Object.fromEntries(data.entries());
-        payload.marketingConsent = data.get('marketingConsent') === 'on';
+        payload.marketingConsent = data.get('marketingConsent') !== null;
 
         const submit = form.querySelector('button[type=submit]');
         const idle = submit?.querySelector('[data-state=idle]');

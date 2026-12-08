@@ -5,6 +5,8 @@
 #   deploy/install-content.sh            services, then the articles in deploy/published-articles.txt, published
 #   deploy/install-content.sh <slug>...  just these articles, published
 #   deploy/install-content.sh --pages <slug>...  just these pages (e.g. privacy), published
+#   deploy/install-content.sh --resources <slug>...  just these free guides, published, with their
+#        Typeset layout (gitignored, so it goes up from this Mac, not from git)
 #
 # Then it refreshes the redirects cache, the page cache, robots and sitemap, and warms the cache.
 # Edited an article in the admin? Export it back to the repo first, or this overwrites it.
@@ -24,6 +26,22 @@ if [[ "${1:-}" == "--pages" ]]; then
     shift; [[ $# -gt 0 ]] || { echo "Name the pages: --pages privacy terms"; exit 1; }
     args=""; for s in "$@"; do args="$args --slug=$s"; done
     echo "Pages ($*)..."; ssh "$SERVER" "$A site:install-content --only=pages --publish$args"
+    refresh; exit 0
+fi
+
+if [[ "${1:-}" == "--resources" ]]; then
+    shift; [[ $# -gt 0 ]] || { echo "Name the guides: --resources website-rebuild-checklist"; exit 1; }
+    args=""; for s in "$@"; do
+        [[ -f "resources/content/resources/$s/$s.json" ]] || { echo "No layout at resources/content/resources/$s/$s.json (~/dev/chris/vault restores it)."; exit 1; }
+        args="$args --slug=$s"
+    done
+    echo "Guides ($*)..."; ssh "$SERVER" "$A site:install-content --only=resources --publish$args"
+    up=/var/www/site/storage/app/layout-upload
+    for s in "$@"; do
+        ssh "$SERVER" "rm -rf $up && mkdir -p $up/$s"
+        scp -q "resources/content/resources/$s/$s.json" "$SERVER:$up/$s/$s.json"
+        ssh "$SERVER" "chown -R www-data:www-data $up && $A resources:sync-layouts storage/app/layout-upload --slug=$s; rm -rf $up"
+    done
     refresh; exit 0
 fi
 

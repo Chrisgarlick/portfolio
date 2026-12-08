@@ -4,7 +4,6 @@ declare(strict_types=1);
 
 use App\Jobs\RenderResource;
 use App\Mail\ResourceDelivery;
-use App\Mail\ResourceLeadNotification;
 use App\Models\OutboundEmail;
 use App\Models\ResourceDownload;
 use App\Models\ResourceLead;
@@ -69,8 +68,6 @@ function requestDownload(array $overrides = []): TestResponse
         'slug' => 'prompt-library',
         'email' => 'Reader@Example.com',
         'firstName' => 'Rae',
-        'company' => null,
-        'sector' => 'Legal',
         'marketingConsent' => false,
         ...$overrides,
     ]);
@@ -90,7 +87,7 @@ function signedDownload(ResourceLead $lead, string $format, string $slug = 'prom
 | Request
 */
 
-it('stores the lead, mirrors a submission, queues both emails and remembers the device', function (): void {
+it('stores the lead, mirrors a submission, queues the guide email and remembers the device', function (): void {
     Mail::fake();
     gatedResource();
 
@@ -103,12 +100,19 @@ it('stores the lead, mirrors a submission, queues both emails and remembers the 
 
     expect($lead->email)->toBe('reader@example.com')
         ->and($lead->first_name)->toBe('Rae')
-        ->and($lead->sector)->toBe('Legal');
+        ->and($lead->marketing_consent)->toBeFalse()
+        ->and($lead->consented_at)->toBeNull()
+        ->and($lead->last_requested_at)->not->toBeNull()
+        ->and($lead->ip)->toBeNull()
+        ->and($lead->user_agent)->toBeNull();
 
-    expect(FormSubmission::query()->where('form', 'resource-gate')->sole()->context)->toBe('prompt-library');
+    $submission = FormSubmission::query()->where('form', 'resource-gate')->sole();
+    expect($submission->context)->toBe('prompt-library')
+        ->and($submission->ip_hash)->toBeNull();
 
+    // The guide only: no note to Chris, whose mailbox would keep the address past 90 days.
     Mail::assertQueued(ResourceDelivery::class, fn ($mail) => $mail->hasTo('reader@example.com'));
-    Mail::assertQueued(ResourceLeadNotification::class, fn ($mail) => $mail->hasTo('chris@example.com'));
+    Mail::assertQueuedCount(1);
 
     $response->assertCookie(LeadToken::COOKIE)->assertPlainCookie(LeadToken::FLAG_COOKIE, '1');
 
@@ -121,14 +125,14 @@ it('fills gaps on a returning lead but never downgrades consent or overwrites', 
     Mail::fake();
     gatedResource();
 
-    requestDownload(['marketingConsent' => true, 'company' => null])->assertOk();
-    requestDownload(['marketingConsent' => false, 'firstName' => 'Someone Else', 'company' => 'Acme'])->assertOk();
+    requestDownload(['marketingConsent' => true, 'firstName' => null])->assertOk();
+    requestDownload(['marketingConsent' => false, 'firstName' => 'Rae'])->assertOk();
+    requestDownload(['marketingConsent' => false, 'firstName' => 'Someone Else'])->assertOk();
 
     $lead = ResourceLead::query()->sole();
 
     expect($lead->marketing_consent)->toBeTrue()
-        ->and($lead->first_name)->toBe('Rae')
-        ->and($lead->company)->toBe('Acme');
+        ->and($lead->first_name)->toBe('Rae');
 });
 
 it('answers a bot as if it worked and stores nothing', function (): void {
@@ -152,14 +156,13 @@ it('refuses an invalid email or an unknown resource', function (): void {
     expect(ResourceLead::query()->count())->toBe(0);
 });
 
-it('logs both emails to outbound_email_log once each when they actually send', function (): void {
+it('logs the guide email to outbound_email_log once, when it actually sends', function (): void {
     gatedResource();
 
     requestDownload()->assertOk();
 
-    expect(OutboundEmail::query()->pluck('template')->sort()->values()->all())
-        ->toBe(['resource_delivery', 'resource_lead_notify'])
-        ->and(OutboundEmail::query()->where('template', 'resource_delivery')->value('to_email'))->toBe('reader@example.com');
+    expect(OutboundEmail::query()->pluck('template')->all())->toBe(['resource_delivery'])
+        ->and(OutboundEmail::query()->value('to_email'))->toBe('reader@example.com');
 });
 
 /*

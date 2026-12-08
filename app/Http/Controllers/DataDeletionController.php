@@ -8,10 +8,12 @@ use App\Console\Commands\GdprExportCommand;
 use App\Mail\DataDeletionLink;
 use App\Models\AuditSubmission;
 use App\Models\GdprDeletion;
+use App\Models\ResourceLead;
 use App\Support\AuditErasure;
 use Cg\Cms\Cache\CacheContext;
 use Cg\Cms\Forms\FormGuard;
 use Cg\Cms\Models\FormSubmission;
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -149,7 +151,7 @@ final class DataDeletionController extends Controller
      * enquiries. Not the audit tool's mirrored copies, which go with their
      * audit submission.
      *
-     * @return \Illuminate\Database\Eloquent\Builder<FormSubmission>
+     * @return Builder<FormSubmission>
      */
     public static function messages(string $email)
     {
@@ -168,10 +170,14 @@ final class DataDeletionController extends Controller
 
             FormSubmission::query()->whereKey($messages->modelKeys())->delete();
 
+            // A guide request is mirrored as a submission, so the lead
+            // behind it goes too (its download counts stay, without it).
+            $leads = $email === '' ? 0 : ResourceLead::query()->where('email', mb_strtolower($email))->delete();
+
             GdprDeletion::query()->create([
                 'email_hash' => GdprDeletion::hash($email),
                 'reason' => self::REASON,
-                'counts' => ['form_submissions' => $messages->count()],
+                'counts' => array_filter(['form_submissions' => $messages->count(), 'resource_leads' => $leads]),
             ]);
         });
 

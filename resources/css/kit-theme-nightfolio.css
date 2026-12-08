@@ -1942,3 +1942,54 @@ body.kit-page::before {
 .kit-article-body ol.kit-prose-list {
   list-style-type: decimal;
 }
+
+/* A free guide's page (resources/kit-show.blade.php): what's inside beside a
+   real page of the PDF, then the form. */
+.kit-resource-jump {
+  margin: 1.75rem 0 0;
+}
+.kit-resource-inside {
+  padding-block: 3rem 4rem;
+  border-block-start: 1px solid var(--kit-line);
+}
+.kit-resource-grid {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+}
+@media (min-width: 64rem) {
+  .kit-resource-grid {
+    grid-template-columns: minmax(0, 1fr) 28rem;
+    gap: 4rem;
+  }
+}
+.kit-resource-heading {
+  margin: 0 0 1.25rem;
+  font-family: var(--kit-font-display);
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+.kit-resource-copy .kit-prose {
+  max-inline-size: 40rem;
+  margin: 0;
+}
+.kit-resource-preview {
+  margin: 0;
+}
+.kit-resource-preview img {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  border: 1px solid var(--kit-line);
+  box-shadow: 0 18px 40px -24px rgba(21, 21, 19, 0.45);
+}
+.kit-resource-preview figcaption {
+  margin-block-start: 0.75rem;
+  font-family: var(--kit-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--kit-fg-2);
+}

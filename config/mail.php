@@ -65,6 +65,17 @@ return [
             'transport' => 'resend',
         ],
 
+        // chrisgarlick.com's own mail: from hello@ through Microsoft Graph,
+        // with the site's Entra app (App\Mail\Transport\GraphTransport).
+        'graph' => [
+            'transport' => 'graph',
+            'tenant_id' => env('MS_GRAPH_TENANT_ID'),
+            'client_id' => env('MS_GRAPH_CLIENT_ID'),
+            'client_secret' => env('MS_GRAPH_CLIENT_SECRET'),
+            'sender' => env('MS_GRAPH_SENDER', env('MAIL_FROM_ADDRESS')),
+            'save_to_sent_items' => (bool) env('MS_GRAPH_SAVE_TO_SENT', true),
+        ],
+
         'sendmail' => [
             'transport' => 'sendmail',
             'path' => env('MAIL_SENDMAIL_PATH', '/usr/sbin/sendmail -bs -i'),

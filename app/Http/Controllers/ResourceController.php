@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Controllers;
 
+use App\Content\KitPage;
 use Cg\Cms\Cache\CacheContext;
 use Cg\Cms\Cache\CollectionVersion;
 use Cg\Cms\Models\Entry;
@@ -14,9 +15,8 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 /**
  * /resources: the gated downloads, ported from resources/*.astro.
  *
- * The pages are here; the gate behind them (lead capture, signed download
- * links, Typeset rendering) is Phase 5. Until then the form renders but does
- * not submit.
+ * The gate behind each page (lead capture, signed download links, Typeset
+ * rendering) is ResourceGateController.
  */
 final class ResourceController extends Controller
 {
@@ -63,6 +63,19 @@ final class ResourceController extends Controller
             ->first() ?? throw new NotFoundHttpException;
 
         $this->cacheContext->registerEntry($resource);
+
+        // A guide with an answer passage gets the Nightfolio page, between
+        // the kit home page's masthead and footer, as articles do. The old
+        // resources keep their template.
+        $chrome = KitPage::chrome();
+
+        if (trim((string) $resource->value('answer', '')) !== '') {
+            if ($chrome !== null) {
+                $this->cacheContext->registerEntry($chrome['entry']);
+            }
+
+            return view('resources.kit-show', ['resource' => $resource, 'chrome' => $chrome]);
+        }
 
         $sector = (string) $resource->value('sector', 'All');
 

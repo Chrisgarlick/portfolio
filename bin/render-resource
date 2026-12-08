@@ -1,0 +1,48 @@
+#!/usr/bin/env bash
+#
+# Render a resource's Typeset layout to a PDF on this Mac, to look at every
+# page before it goes live. The live site renders the same JSON itself (the
+# entry's layout_json, through TypesetClient), so this is only for review.
+#
+#   bin/render-resource website-rebuild-checklist [out.pdf] [client]
+#
+# Reads resources/content/resources/<slug>/<slug>.json. The client defaults to
+# chris-garlick (Nightfolio). The key: TYPESET_API_URL and TYPESET_API_KEY from
+# the environment, or from ~/dev/chris/scout/.env, as ~/dev/chris/myers does.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+slug="${1:?Name the resource: bin/render-resource <slug> [out.pdf] [client]}"
+out="${2:-$slug.pdf}"
+client="${3:-chris-garlick}"
+json="resources/content/resources/$slug/$slug.json"
+[[ -f "$json" ]] || { echo "No layout at $json" >&2; exit 1; }
+
+if [[ -z "${TYPESET_API_KEY:-}" && -f "$HOME/dev/chris/scout/.env" ]]; then
+  set -a; . "$HOME/dev/chris/scout/.env"; set +a
+fi
+[[ -n "${TYPESET_API_KEY:-}" ]] || { echo "Set TYPESET_API_KEY, or run ~/dev/chris/up scout so ~/dev/chris/scout/.env has it." >&2; exit 1; }
+base="${TYPESET_API_URL:-https://typeset.chrisgarlick.com}"; base="${base%/}"; base="${base%/api}"
+
+body=$(mktemp)
+trap 'rm -f "$body" "$out.tmp"' EXIT
+python3 - "$json" "$client" > "$body" <<'PY'
+import json, sys
+path, client = sys.argv[1], sys.argv[2]
+print(json.dumps({
+    "document_type": "general",
+    "format": "pdf",
+    "input_format": "json",
+    "client": client,
+    "content": open(path).read(),
+}))
+PY
+
+code=$(curl -sS -o "$out.tmp" -w '%{http_code}' -X POST "$base/api/render" \
+  -H "Authorization: Bearer $TYPESET_API_KEY" -H 'Content-Type: application/json' --data-binary "@$body")
+if [[ "$code" != "200" ]]; then
+  echo "Typeset returned $code: $(head -c 400 "$out.tmp")" >&2
+  exit 1
+fi
+mv "$out.tmp" "$out"
+echo "$out"

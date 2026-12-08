@@ -31,7 +31,7 @@
                 <p class="mb-3 font-body text-xs font-medium tracking-widest text-accent uppercase">You're in</p>
                 <h1 class="mb-4 font-display text-[36px] text-text-primary md:text-[48px]">{{ $resource->title }}</h1>
                 <p class="mb-12 max-w-[560px] text-[15px] leading-[1.75] text-text-secondary">
-                    Your download is ready. Pick a format below. We've also emailed a copy of this link so you can come back to it.
+                    Your download is ready{{ count($links) > 1 ? ': pick a format below' : '' }}. I've also emailed you the link, so you can come back to it for 7 days.
                 </p>
 
                 <div class="border border-border bg-bg-surface p-7 md:p-8" style="border-radius: 3px;">

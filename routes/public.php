@@ -13,6 +13,7 @@ use App\Http\Controllers\ResourceGateController;
 use App\Http\Controllers\SitePageController;
 use App\Http\Controllers\StaticPageController;
 use App\Http\Controllers\ToolController;
+use App\Http\Controllers\UnsubscribeController;
 use App\Http\Controllers\WorkController;
 use Illuminate\Support\Facades\Route;
 
@@ -85,6 +86,12 @@ Route::get('/for/{slug}', [ForPageController::class, 'show'])->name('for.show');
 Route::get('/audit', [AuditIntakeController::class, 'show'])->name('audit');
 Route::get('/diagnostic', [DiagnosticController::class, 'show'])->name('diagnostic');
 Route::get('/data/delete', [DataDeletionController::class, 'show'])->name('data-delete');
+
+// Unsubscribe from the site's emails: a signed link with no expiry in every
+// email a lead gets. The GET shows a button; the POST (also what a one-click
+// unsubscribe sends) does it. Never page-cached.
+Route::get('/unsubscribe/{lead}', [UnsubscribeController::class, 'show'])->whereUuid('lead')->name('unsubscribe');
+Route::post('/unsubscribe/{lead}', [UnsubscribeController::class, 'confirm'])->whereUuid('lead')->middleware('throttle:unsubscribe')->name('unsubscribe.confirm');
 
 /*
 | Privacy and terms: templates, as they were on the live site, until a page

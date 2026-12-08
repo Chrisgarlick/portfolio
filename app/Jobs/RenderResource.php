@@ -54,7 +54,11 @@ final class RenderResource implements ShouldBeUnique, ShouldQueue
             return;
         }
 
-        foreach (['pdf', 'docx'] as $format) {
+        foreach (ResourceGateController::formatsFor($resource) as $format) {
+            if ($format === 'md') {
+                continue;
+            }
+
             // A hand-authored DOCX is what gets served, so rendering one would
             // only fill the cache with a file nobody downloads.
             if ($format === 'docx' && Storage::disk('local')->exists("private-resources/{$resource->slug}/{$resource->slug}.docx")) {

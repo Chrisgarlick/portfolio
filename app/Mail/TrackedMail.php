@@ -32,6 +32,9 @@ abstract class TrackedMail extends Mailable implements ShouldQueue
 
     public const SUBMISSION_HEADER = 'X-CG-Submission';
 
+    /** "no" asks the Graph transport not to keep a copy in Sent Items. */
+    public const SENT_COPY_HEADER = 'X-CG-Sent-Copy';
+
     /** The template name recorded in outbound_email_log. */
     abstract protected function template(): string;
 
@@ -41,11 +44,21 @@ abstract class TrackedMail extends Mailable implements ShouldQueue
         return null;
     }
 
+    /**
+     * Whether the sending mailbox keeps a copy. An email whose recipient is
+     * deleted on a schedule says no, so no copy outlives the promise.
+     */
+    protected function keepSentCopy(): bool
+    {
+        return true;
+    }
+
     public function headers(): Headers
     {
         return new Headers(text: array_filter([
             self::TEMPLATE_HEADER => $this->template(),
             self::SUBMISSION_HEADER => $this->submissionId(),
+            self::SENT_COPY_HEADER => $this->keepSentCopy() ? null : 'no',
         ]));
     }
 }

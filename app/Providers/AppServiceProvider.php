@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Providers;
 
 use App\Content\Accent;
+use App\Mail\Transport\GraphTransport;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 
@@ -32,6 +34,15 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         $this->rateLimits();
+
+        // MAIL_MAILER=graph: the site's mail from hello@ through Microsoft Graph.
+        Mail::extend('graph', fn (array $config): GraphTransport => new GraphTransport(
+            tenantId: (string) ($config['tenant_id'] ?? ''),
+            clientId: (string) ($config['client_id'] ?? ''),
+            clientSecret: (string) ($config['client_secret'] ?? ''),
+            sender: (string) ($config['sender'] ?? ''),
+            saveToSentItems: (bool) ($config['save_to_sent_items'] ?? true),
+        ));
     }
 
     /**
@@ -54,6 +65,7 @@ class AppServiceProvider extends ServiceProvider
         $perHour('site-audit', 10);
         $perHour('audit-intake', 5);
         $perHour('resource-request', 5);
+        $perHour('unsubscribe', 20);
         $perHour('diagnostic', 10);
         $perHour('data-delete', 10);
     }

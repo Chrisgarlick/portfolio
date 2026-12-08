@@ -321,7 +321,16 @@ return [
             Field::text('title')->required(),
             Field::slug('slug')->from('title'),
             Field::textarea('summary')->maxLength(300),
+            Field::text('display_title')->nullable()
+                ->help('The title as the page shows it, with one *italic phrase* (Nightfolio).'),
+            Field::textarea('answer')->maxLength(400)->nullable()
+                ->help('Two sentences under the title that answer the page\'s question on their own.'),
             Field::richText('description'),
+            Field::text('preview_image')->nullable()
+                ->help('A real page of the PDF, as an /images path (1200 wide; a -720w copy beside it).'),
+            Field::text('preview_alt')->nullable(),
+            Field::boolean('pdf_only')->default('0')
+                ->help('A designed guide: offered as a PDF only, with no DOCX or markdown.'),
             Field::textarea('markdown_body'),
             Field::textarea('layout_json')->nullable(),
             Field::text('keywords')->nullable(),

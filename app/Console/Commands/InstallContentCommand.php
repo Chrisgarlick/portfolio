@@ -33,6 +33,9 @@ use Symfony\Component\Yaml\Yaml;
  * page's slug: a list of blocks, or an object of the page's fields (`content`
  * for the blocks, `mode`, `seo_title`, `seo_description`, `seo_noindex`) when it sets more.
  * Images come along as files under database/content/media (see withMedia()).
+ * A resource (a free guide) is a markdown file in database/content/resources;
+ * its Typeset layout, being the gated download, is gitignored and read from
+ * resources/content/resources when it's on this machine.
  * --slug limits it to named entries: `--only=pages --slug=privacy` proposes
  * the privacy page alone, leaving admin edits to other pages untouched.
  */
@@ -41,7 +44,7 @@ final class InstallContentCommand extends Command
     protected $signature = 'site:install-content
         {--publish : Apply and publish everything, rather than leaving drafts and proposals}
         {--dry-run : List what would be created or changed}
-        {--only=* : Limit to these folders (services, work, articles, tools, pages)}
+        {--only=* : Limit to these folders (services, work, articles, tools, pages, resources)}
         {--slug=* : Limit to these entries (their slugs), so one page can change without touching the rest}';
 
     protected $description = 'Create or update the redesign content from database/content';
@@ -53,6 +56,7 @@ final class InstallContentCommand extends Command
         'articles' => 'article',
         'tools' => 'tool',
         'pages' => 'page',
+        'resources' => 'resource',
     ];
 
     public function handle(ContentService $content, CollectionRegistry $collections): int
@@ -264,6 +268,19 @@ final class InstallContentCommand extends Command
             }
 
             $values[$richText->name] = $body;
+        }
+
+        // A guide's Typeset layout stays out of git (it is the gated
+        // download): resources/content/resources/<slug>/<slug>.json, read
+        // raw when it's here. On the server it isn't, so the entry keeps the
+        // layout it has; deploy/install-content.sh --resources sends it.
+        if ($collection === 'resource') {
+            $slug = (string) ($values['slug'] ?? pathinfo($file, PATHINFO_FILENAME));
+            $layout = resource_path("content/resources/{$slug}/{$slug}.json");
+
+            if (is_file($layout)) {
+                $values['layout_json'] = trim((string) file_get_contents($layout));
+            }
         }
 
         // Fields too big for frontmatter (a service's kit sections) can sit

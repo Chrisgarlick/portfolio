@@ -5,17 +5,19 @@ declare(strict_types=1);
 namespace App\Http\Controllers;
 
 use App\Mail\ResourceDelivery;
-use App\Mail\ResourceLeadNotification;
+use App\Models\EmailSuppression;
 use App\Models\ResourceDownload;
 use App\Models\ResourceLead;
 use App\Services\TypesetClient;
 use App\Services\TypesetException;
+use App\Support\GuideConsent;
 use App\Support\LeadToken;
 use Cg\Cms\Cache\CacheContext;
 use Cg\Cms\Forms\FormGuard;
 use Cg\Cms\Models\Entry;
 use Cg\Cms\Models\FormSubmission;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 use Illuminate\Support\Facades\DB;
@@ -34,15 +36,24 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  * Ported from /api/resources/request and /api/resources/:slug/download in
  * server.ts. Three steps:
  *
- *   1. request   the gate form posts an email; the lead is stored, a link to
- *                the thanks page is emailed, and this device is remembered.
- *   2. thanks    the page behind that link: a format picker whose links are
+ *   1. request   the gate form posts an email; the lead is stored, the
+ *                download link is emailed, and this device is remembered.
+ *   2. thanks    the page behind the link: a format picker whose links are
  *                signed, so they work on any device for a week.
  *   3. download  a signed link, or this device's cookie, gets the file.
  *
- * Signed URLs replace the live site's hand-rolled `?t=` token for the links;
- * the device cookie keeps a token (LeadToken) because public routes run
- * without the cookie middleware.
+ * The form works with or without JavaScript: the script posts JSON and
+ * follows the redirect it's given; a plain form post gets a 303 to the same
+ * thanks page, or a page saying what to fix.
+ *
+ * No session CSRF (the page is cached and has no session): FormGuard's
+ * rotating token, the honeypot, the time-to-submit check and a per-IP limit,
+ * plus a same-origin check on the Origin header a browser sends with a post.
+ *
+ * Marketing consent is separate from the download and never required for it
+ * (PECR). A yes is stored with the wording's version, the time and the page
+ * (App\Support\GuideConsent); it is never downgraded by a later unticked box,
+ * only by unsubscribing.
  */
 final class ResourceGateController extends Controller
 {
@@ -54,8 +65,18 @@ final class ResourceGateController extends Controller
 
     public function __construct(private readonly FormGuard $guard) {}
 
-    public function request(Request $request): JsonResponse
+    public function request(Request $request, CacheContext $cache): JsonResponse|RedirectResponse|Response
     {
+        $json = $request->expectsJson() || $request->isJson();
+
+        if (! $this->sameOrigin($request)) {
+            Log::info('Resource request rejected', ['reasons' => ['origin']]);
+
+            return $json
+                ? response()->json(['error' => 'Please use the form on chrisgarlick.com.'], 403)
+                : $this->problem($cache, null, 'Please use the form on chrisgarlick.com.', 403);
+        }
+
         $this->guard->recordAttempt($request, self::FORM);
 
         // A page served from the cache can be older than the guard's window,
@@ -64,67 +85,83 @@ final class ResourceGateController extends Controller
         // nothing happening, so only the other reasons count.
         $rejections = array_values(array_diff($this->guard->check($request, self::FORM), ['stale']));
 
+        $slug = trim((string) $request->input('slug'));
+        $resource = preg_match('/^[a-z0-9-]+$/', $slug) === 1 ? $this->resource($slug) : null;
+
         if ($rejections !== []) {
             Log::info('Resource request rejected', ['reasons' => $rejections]);
 
-            return response()->json(['ok' => true]);
+            return $json
+                ? response()->json(['ok' => true])
+                : $this->problem($cache, $resource, null, 200);
         }
 
-        $slug = trim((string) $request->input('slug'));
         $email = mb_strtolower(trim((string) $request->input('email')));
 
-        $resource = preg_match('/^[a-z0-9-]+$/', $slug) === 1 ? $this->resource($slug) : null;
-
         if ($resource === null || filter_var($email, FILTER_VALIDATE_EMAIL) === false || mb_strlen($email) > 255) {
-            return response()->json(['error' => 'A valid email and resource are required.'], 422);
+            $message = $resource === null ? 'That guide could not be found.' : 'Please enter a valid email address.';
+
+            return $json
+                ? response()->json(['error' => $message], 422)
+                : $this->problem($cache, $resource, $message, 422);
         }
 
-        $optional = fn (string $key, int $max): ?string => filled($request->input($key))
-            ? mb_substr(trim((string) $request->input($key)), 0, $max)
+        $firstName = filled($request->input('firstName'))
+            ? mb_substr(trim((string) $request->input('firstName')), 0, 100)
             : null;
 
-        $lead = $this->upsertLead($request, $email, $slug, [
-            'first_name' => $optional('firstName', 100),
-            'company' => $optional('company', 200),
-            'sector' => $optional('sector', 50),
-        ], $request->boolean('marketingConsent'));
+        $consent = $request->boolean('marketingConsent');
+
+        $lead = $this->upsertLead($email, $slug, $firstName, $consent, $this->pagePath($request, $resource));
 
         $thanks = URL::temporarySignedRoute('resources.thanks', now()->addDays(self::LINK_DAYS), [
             'slug' => $slug,
             'lead' => $lead->id,
         ]);
 
-        Mail::to($lead->email)->queue(new ResourceDelivery($lead, $resource->title, $thanks));
+        $formats = self::formatsFor($resource);
+        $download = URL::temporarySignedRoute('resources.download', now()->addDays(self::LINK_DAYS), [
+            'slug' => $slug,
+            'format' => $formats[0],
+            'lead' => $lead->id,
+        ]);
 
-        $notify = (string) config('cg-cms.site.contact_email');
-
-        if ($notify !== '') {
-            Mail::to($notify)->queue(new ResourceLeadNotification($lead, $resource->title, $slug, (string) $request->ip()));
-        }
+        // The guide is what they asked for, so it's sent even to an address
+        // that unsubscribed before: suppression stops everything else.
+        Mail::to($lead->email)->queue(new ResourceDelivery(
+            $lead,
+            $resource->title,
+            $download,
+            count($formats) > 1 ? $thanks : null,
+            self::unsubscribeUrl($lead),
+        ));
 
         // Mirrored so the lead appears under Submissions in the admin, which
-        // is where every other enquiry is read.
+        // is where every other enquiry is read. No email to Chris for each
+        // one: a copy in a mailbox would outlive the 90 days the privacy
+        // policy promises. No IP or user agent: the rate limit reads the
+        // request, and nothing else needs them.
         FormSubmission::query()->create([
             'form' => self::FORM,
             'context' => $slug,
             'data' => [
                 'email' => $lead->email,
-                'firstName' => $optional('firstName', 100),
-                'company' => $optional('company', 200),
-                'sector' => $optional('sector', 50),
-                'marketingConsent' => $request->boolean('marketingConsent'),
+                'firstName' => $firstName,
+                'marketingConsent' => $consent,
+                'consentWordingVersion' => $consent ? GuideConsent::VERSION : null,
                 'resourceSlug' => $slug,
             ],
-            'ip_hash' => sha1((string) $request->ip()),
-            'user_agent' => mb_substr((string) $request->userAgent(), 0, 255),
+            'ip_hash' => null,
+            'user_agent' => null,
             'referrer' => mb_substr((string) $request->headers->get('referer'), 0, 255) ?: null,
-            'notified_at' => $notify !== '' ? now() : null,
+            'notified_at' => null,
         ]);
 
-        return $this->withLeadCookies(
-            response()->json(['ok' => true, 'redirect' => $this->relative($thanks)]),
-            $lead->id,
-        );
+        $response = $json
+            ? response()->json(['ok' => true, 'redirect' => $this->relative($thanks)])
+            : redirect()->to($this->relative($thanks), 303);
+
+        return $this->withLeadCookies($response, $lead->id);
     }
 
     public function thanks(Request $request, CacheContext $cache, string $slug): Response
@@ -146,7 +183,7 @@ final class ResourceGateController extends Controller
 
         $links = [];
 
-        foreach (['pdf', 'docx', 'md'] as $format) {
+        foreach (self::formatsFor($resource) as $format) {
             $links[$format] = URL::temporarySignedRoute('resources.download', now()->addDays(self::LINK_DAYS), [
                 'slug' => $slug,
                 'format' => $format,
@@ -195,6 +232,10 @@ final class ResourceGateController extends Controller
             return response()->json(['error' => 'Resource content not found.'], 404);
         }
 
+        if (! in_array($format, self::formatsFor($resource), true)) {
+            return response()->json(['error' => 'This resource is only available as a PDF.'], 404);
+        }
+
         $headers = fn (string $type) => [
             'Content-Type' => $type,
             'Content-Disposition' => "attachment; filename=\"{$slug}.{$format}\"",
@@ -206,7 +247,7 @@ final class ResourceGateController extends Controller
         $authored = "private-resources/{$slug}/{$slug}.docx";
 
         if ($format === 'docx' && Storage::disk('local')->exists($authored)) {
-            $this->logDownload($request, $leadId, $slug, $format);
+            $this->logDownload($leadId, $slug, $format);
 
             return $this->withLeadCookies(
                 new BinaryFileResponse(Storage::disk('local')->path($authored), 200, $headers(TypesetClient::MIME['docx'])),
@@ -228,7 +269,7 @@ final class ResourceGateController extends Controller
                 return response()->json(['error' => 'No markdown source for this resource.'], 404);
             }
 
-            $this->logDownload($request, $leadId, $slug, $format);
+            $this->logDownload($leadId, $slug, $format);
 
             return $this->withLeadCookies(response($markdown, 200, $headers('text/markdown; charset=utf-8')), $leadId);
         }
@@ -239,7 +280,7 @@ final class ResourceGateController extends Controller
             return response()->json(['error' => $e->getMessage()], $e->status);
         }
 
-        $this->logDownload($request, $leadId, $slug, $format);
+        $this->logDownload($leadId, $slug, $format);
 
         return $this->withLeadCookies(response($bytes, 200, $headers(TypesetClient::MIME[$format])), $leadId);
     }
@@ -264,55 +305,107 @@ final class ResourceGateController extends Controller
         );
     }
 
+    /**
+     * The formats a resource is offered in, the first being the one the
+     * email links to. A designed guide (pdf_only) is a PDF alone: its layout
+     * doesn't survive as DOCX, and it has no markdown source.
+     *
+     * @return array<int, string>
+     */
+    public static function formatsFor(Entry $resource): array
+    {
+        return in_array($resource->value('pdf_only'), [true, 1, '1', 'yes'], true)
+            ? ['pdf']
+            : ['pdf', 'docx', 'md'];
+    }
+
+    /** A permanent, signed one-click unsubscribe link for a lead. */
+    public static function unsubscribeUrl(ResourceLead $lead): string
+    {
+        return URL::signedRoute('unsubscribe', ['lead' => $lead->id]);
+    }
+
     private function resource(string $slug): ?Entry
     {
         return Entry::query()->collection('resource')->published()->where('slug', $slug)->first();
     }
 
     /**
-     * One row per email. Optional fields fill gaps but never overwrite, and
-     * marketing consent is never downgraded: ticking the box once and leaving
-     * it unticked next time is not a withdrawal.
-     *
-     * @param  array<string, string|null>  $optional
+     * A browser sends Origin with a cross-site post; one from another site
+     * is refused. Tools that send no Origin are left to FormGuard's checks.
      */
-    private function upsertLead(Request $request, string $email, string $slug, array $optional, bool $consent): ResourceLead
+    private function sameOrigin(Request $request): bool
     {
-        return DB::transaction(function () use ($request, $email, $slug, $optional, $consent): ResourceLead {
-            $lead = ResourceLead::query()->where('email', $email)->lockForUpdate()->first();
+        $origin = (string) $request->headers->get('Origin');
 
-            if ($lead === null) {
-                return ResourceLead::query()->create([
-                    'email' => $email,
-                    ...$optional,
-                    'source_slug' => $slug,
-                    'marketing_consent' => $consent,
-                    'ip' => $request->ip(),
-                    'user_agent' => mb_substr((string) $request->userAgent(), 0, 255),
-                ]);
+        if ($origin === '') {
+            return true;
+        }
+
+        $host = parse_url($origin, PHP_URL_HOST);
+        $allowed = array_filter([$request->getHost(), parse_url((string) config('app.url'), PHP_URL_HOST)]);
+
+        return is_string($host) && in_array(mb_strtolower($host), array_map(mb_strtolower(...), $allowed), true);
+    }
+
+    /** The path of the page the form was on, for the consent record. */
+    private function pagePath(Request $request, Entry $resource): string
+    {
+        $referer = (string) $request->headers->get('referer');
+        $path = $referer !== '' && parse_url($referer, PHP_URL_HOST) === $request->getHost()
+            ? (string) parse_url($referer, PHP_URL_PATH)
+            : '';
+
+        return mb_substr($path !== '' ? $path : $resource->url(), 0, 255);
+    }
+
+    /**
+     * One row per email. The name fills a gap but never overwrites, and
+     * marketing consent is never downgraded: ticking the box once and leaving
+     * it unticked next time is not a withdrawal. A new yes after an
+     * unsubscribe is a fresh consent, and lifts the suppression.
+     */
+    private function upsertLead(string $email, string $slug, ?string $firstName, bool $consent, string $page): ResourceLead
+    {
+        return DB::transaction(function () use ($email, $slug, $firstName, $consent, $page): ResourceLead {
+            $lead = ResourceLead::query()->where('email', $email)->lockForUpdate()->first()
+                ?? new ResourceLead(['email' => $email, 'source_slug' => $slug, 'marketing_consent' => false]);
+
+            if (blank($lead->first_name) && $firstName !== null) {
+                $lead->first_name = $firstName;
             }
 
-            foreach ($optional as $key => $value) {
-                if (blank($lead->{$key}) && $value !== null) {
-                    $lead->{$key} = $value;
-                }
+            if ($consent && ! $lead->marketing_consent) {
+                $lead->marketing_consent = true;
+                $lead->consent_wording_version = GuideConsent::VERSION;
+                $lead->consented_at = now();
+                $lead->consent_page = $page;
+                $lead->unsubscribed_at = null;
+                EmailSuppression::lift($email);
             }
 
-            $lead->marketing_consent = $lead->marketing_consent || $consent;
+            $lead->last_requested_at = now();
             $lead->save();
 
             return $lead;
         });
     }
 
-    private function logDownload(Request $request, string $leadId, string $slug, string $format): void
+    private function logDownload(string $leadId, string $slug, string $format): void
     {
         ResourceDownload::query()->create([
             'lead_id' => $leadId,
             'resource_slug' => $slug,
             'format' => $format,
-            'ip' => $request->ip(),
         ]);
+    }
+
+    /** For a plain form post: what to fix, or (for a bot) a neutral page. */
+    private function problem(CacheContext $cache, ?Entry $resource, ?string $message, int $status): Response
+    {
+        $cache->doNotCache();
+
+        return response()->view('resources.request-problem', ['resource' => $resource, 'message' => $message], $status);
     }
 
     /**
