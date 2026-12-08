@@ -11,7 +11,7 @@
 @extends('layouts.base')
 
 @php
-    $kitMode = 'day';
+    $kitMode = 'night'; // a short landing page: Nightfolio's dark shell (articles stay day for long reading)
     $answer = trim((string) $resource->value('answer', ''));
     $summary = (string) $resource->value('summary', '');
     $preview = (string) $resource->value('preview_image', '');
@@ -87,7 +87,7 @@
         </section>
 
         <div id="get-the-guide" class="kit-container kit-article-download">
-            <x-site.resource-download :resource="$resource" heading="Get the free guide" />
+            <x-site.resource-download :resource="$resource" heading="Get the free guide" data-mode="day" />
         </div>
 
         <div class="kit-container">

@@ -1834,6 +1834,10 @@ body.kit-page::before {
 .kit-article-download {
   padding-block-end: 4rem;
 }
+/* On a night page the download card stays a light sheet (data-mode="day" on the card): its text takes the day ink, not the night text it would inherit. */
+.kit-article-download [data-mode="day"] {
+  color: var(--kit-fg);
+}
 
 /* The table of contents above a long article's body: its sections in the
    reading column, numbered as the headings are. */
