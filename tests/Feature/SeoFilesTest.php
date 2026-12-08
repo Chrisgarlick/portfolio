@@ -294,3 +294,13 @@ it('lists configured static pages, and the home page once', function (): void {
 
     expect(substr_count($all, "<loc>{$domain}/</loc>"))->toBe(1);
 });
+
+it('lists /start, the project brief, in the sitemap, but not its thank-you page', function (): void {
+    $this->artisan('site:install-content', ['--only' => ['pages'], '--publish' => true])->assertSuccessful();
+
+    app(SeoFileWriter::class)->sitemap();
+
+    expect(generated('sitemap-page.xml'))
+        ->toContain('<loc>'.config('cg-cms.site.domain').'/start</loc>')
+        ->not->toContain('/start/thanks');
+});
