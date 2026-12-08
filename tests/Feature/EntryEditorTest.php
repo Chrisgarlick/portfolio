@@ -48,7 +48,7 @@ it('serialises every field of a collection for the editor', function (): void {
     $fields = collect(inertiaGet('/admin/article/new')->assertOk()->json('props.collection.fields'));
 
     expect($fields->pluck('name')->all())
-        ->toBe(['title', 'slug', 'body', 'excerpt', 'featured_image', 'published_at', 'services', 'related_projects', 'download', 'status', 'seo']);
+        ->toBe(['title', 'slug', 'body', 'excerpt', 'answer', 'featured_image', 'published_at', 'services', 'related_projects', 'download', 'status', 'seo']);
 
     $title = $fields->firstWhere('name', 'title');
 

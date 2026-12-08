@@ -96,9 +96,11 @@ it('paints a service page in its colour and leaves the pillar monochrome', funct
 });
 
 it('adds the page structured data from config to the one graph', function (): void {
-    sitePage('ai-implementation', 'AI implementation');
+    // ai-engineering still carries an FAQ in config/site.php; the
+    // ai-implementation one, which quoted old prices, was removed.
+    sitePage('ai-engineering', 'AI engineering');
 
-    $html = $this->get('/services/ai-implementation')->getContent();
+    $html = $this->get('/services/ai-engineering')->getContent();
 
     preg_match_all('#<script type="application/ld\+json">(.*?)</script>#s', $html, $scripts);
 
