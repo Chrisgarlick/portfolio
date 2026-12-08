@@ -6,7 +6,7 @@ colour: red
 sort_order: 1
 typical_timeline: 4 weeks and up
 includes: |-
-  A written scope, so we both know what done looks like
+  A written scope, so you and I both know what done looks like
   Automated tests, because you will want to change it
   Fast by design: caching, queues and sensible database work
   Deployed, documented and handed over

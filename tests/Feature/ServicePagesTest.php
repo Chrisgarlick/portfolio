@@ -66,7 +66,7 @@ it('renders the three service pages from kit sections, keeping their SEO', funct
     ['laravel', 'LARAVEL APPS', 'Can you take over an existing Laravel app?'],
     ['wordpress', 'WORDPRESS SITES', 'Do you use page builders?'],
     ['ai', 'AI THAT DOES', 'What if it gets something wrong?'],
-    ['software-development', 'SOFTWARE', 'Can you connect it to the systems we already use?'],
+    ['software-development', 'SOFTWARE', 'Can you connect it to the systems I already use?'],
     ['website-building', 'WEBSITES', 'Will a new site hurt my search rankings?'],
 ]);
 

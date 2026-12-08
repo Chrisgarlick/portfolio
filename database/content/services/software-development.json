@@ -156,7 +156,7 @@
         "numbered": true,
         "questions": [
           {
-            "question": "Can you connect it to the systems we already use?",
+            "question": "Can you connect it to the systems I already use?",
             "answer": "Yes. Integrations are a big part of this work: Microsoft 365, Google Workspace, Xero, HubSpot, Notion. It's direct API work, not no-code glue."
           },
           {
@@ -169,7 +169,7 @@
           },
           {
             "question": "What if the scope changes during the build?",
-            "answer": "It often does, once people start using the first release. The work lands in small releases, so we adjust the next one rather than unpick a finished build, and the change goes into the written scope."
+            "answer": "It often does, once people start using the first release. The work lands in small releases, so I adjust the next one rather than unpick a finished build, and the change goes into the written scope."
           }
         ],
         "background": "plain"
@@ -180,7 +180,7 @@
       "data": {
         "title": "START WITH\n*the process.*",
         "heading_level": "2",
-        "lede": "The first call is about who does what and where it slows down. Then a written scope, so we both know what done looks like.",
+        "lede": "The first call is about who does what and where it slows down. Then a written scope, so you and I both know what done looks like.",
         "action_label": "Start a project",
         "action_url": "/start",
         "secondary_label": "Laravel development",

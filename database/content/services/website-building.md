@@ -36,7 +36,7 @@ WordPress is a good choice when you want a familiar editor that many developers 
 
 ## How it works
 
-It starts with what the site is for and the content it needs to carry. If you have a site already, I audit it first, so we know what to keep and what to fix. Then I write a scope: the pages, the features and what done looks like.
+It starts with what the site is for and the content it needs to carry. If you have a site already, I audit it first, so I know what to keep and what to fix. Then I write a scope: the pages, the features and what done looks like.
 
 I design and build around your content, and you can try the site as it comes together. Speed is checked with Core Web Vitals before launch. If any URLs change, redirects go in, so old links and search engines still find the right pages.
 

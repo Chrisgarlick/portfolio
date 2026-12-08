@@ -191,7 +191,7 @@
       "data": {
         "title": "START WITH\n*an audit.*",
         "heading_level": "2",
-        "lede": "If you have a site already, I audit it first, so we know what to keep and what to fix. Then a written scope.",
+        "lede": "If you have a site already, I audit it first, so I know what to keep and what to fix. Then a written scope.",
         "action_label": "Start a website project",
         "action_url": "/start",
         "secondary_label": "Check my site first",

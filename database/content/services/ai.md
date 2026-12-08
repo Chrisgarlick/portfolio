@@ -27,7 +27,7 @@ Most businesses describe the problem as a technology gap. It almost never is. It
 
 ## How it works
 
-We pick one process and map it properly. I build it into your existing systems, test it against your real data, and add the logging and review steps that let you trust it. You get the build, the prompts and the documentation. If it pays for itself, we look at the next one.
+I pick one process and map it properly. I build it into your existing systems, test it against your real data, and add the logging and review steps that let you trust it. You get the build, the prompts and the documentation. If it pays for itself, you decide whether I take on the next one.
 
 ## A good first process
 
@@ -55,7 +55,7 @@ I use AI every day, and I'm still not going to sell it to you. It's worth adding
 
 ### Do I need my data in order first?
 
-Not completely. We test against your real documents, so we find out early what works and what doesn't. If something needs tidying first, I'll tell you before the build, not after.
+Not completely. I test against your real documents, so I find out early what works and what doesn't. If something needs tidying first, I'll tell you before the build, not after.
 
 ### Will it replace people on my team?
 
@@ -65,6 +65,6 @@ That isn't the aim. The aim is to take a repetitive job off their plate, so they
 
 It will, sometimes. That's why logging and review steps are part of the build. You can see every input and output, and the riskier steps go to a person first.
 
-### Can it work with the software we already use?
+### Can it work with the software I already use?
 
 Usually, yes. I build into your existing systems rather than alongside them. That includes tools like Microsoft 365, Google Workspace, Xero, HubSpot and Notion, through direct API work.

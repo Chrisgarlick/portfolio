@@ -50,7 +50,7 @@ Software a business runs on keeps changing, because the business does. Tests mak
 
 ## Common questions
 
-### Can you connect it to the systems we already use?
+### Can you connect it to the systems I already use?
 
 Yes. Integrations are a big part of this work. I connect to what your team already uses, such as Microsoft 365, Google Workspace, Xero, HubSpot and Notion. It's direct API work, not no-code glue.
 
@@ -64,4 +64,4 @@ It's what I know best, and it suits business systems well: data, users, queues a
 
 ### What if the scope changes during the build?
 
-It often does, once people start using the first release. Because the work lands in small releases, we can adjust the next one rather than unpick a finished build. Any change gets written into the scope, so we both still know what done looks like.
+It often does, once people start using the first release. Because the work lands in small releases, I can adjust the next one rather than unpick a finished build. Any change gets written into the scope, so you and I both still know what done looks like.

@@ -56,7 +56,7 @@ Sometimes a site has outgrown it. If a custom application would serve you better
 
 ### Can you fix a site someone else built?
 
-Yes. Rescues are a regular part of the work. I start with an audit, so we know what's slowing the site down or breaking it before anything changes.
+Yes. Rescues are a regular part of the work. I start with an audit, so I know what's slowing the site down or breaking it before anything changes.
 
 ### Do I have to rebuild my whole site?
 
