@@ -18,11 +18,18 @@ uses(RefreshDatabase::class);
 */
 
 beforeEach(function (): void {
-    $this->artisan('site:install-content', ['--only' => ['services', 'pages', 'articles'], '--publish' => true])->assertSuccessful();
+    $this->artisan('site:install-content', ['--only' => ['services', 'pages'], '--publish' => true])->assertSuccessful();
     // These tests number and order the articles against the law firm one as the
-    // only published file article; the WordPress takeover article (published
-    // since 46bfefc) is set back to draft here and has its own test below,
-    // which installs it again.
+    // only published file article, so the AI articles brought over from the
+    // live site (8 Dec 2026) are left out here and tested on their own below.
+    // The WordPress takeover article (published since 46bfefc) is set back to
+    // draft here and has its own test below, which installs it again.
+    $this->artisan('site:install-content', ['--only' => ['articles'], '--publish' => true, '--slug' => [
+        'ai-client-intake-law-firms',
+        'caching-pages-to-disk-laravel',
+        'chrisgarlick-com-lcp-3-seconds-to-under-2',
+        'taking-over-a-wordpress-site',
+    ]])->assertSuccessful();
     Entry::query()->collection('article')->where('slug', 'taking-over-a-wordpress-site')->update(['status' => 'draft']);
 });
 
