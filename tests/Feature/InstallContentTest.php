@@ -132,3 +132,26 @@ it('puts the images a page brings in the media library once and stores them as m
 
     expect(Media::query()->count())->toBe($count);
 });
+
+it('publishes the privacy page with the prospecting and research section, in the first person and with the hello@ address', function (): void {
+    $this->artisan('site:install-content', ['--only' => ['pages'], '--slug' => ['privacy'], '--publish' => true])->assertSuccessful();
+
+    $this->get('/privacy')->assertOk()
+        ->assertSeeInOrder(['How long', 'Prospecting', 'What I keep.', 'Where it comes from.', 'Why, and the lawful basis.', 'Where it', 'How long I keep it.', 'Opting out and objecting.', 'Your'])
+        ->assertSee('Companies House')
+        ->assertSee('Legitimate interest, Article 6(1)(f)')
+        ->assertSee('DigitalOcean in London')
+        ->assertSee('hello@chrisgarlick.com')
+        ->assertSee('ico.org.uk')
+        ->assertDontSee('cgarlick94');
+
+    // The page's own words: "I", never "we", and Chris's traffic monitor is never named.
+    $words = collect(json_decode((string) file_get_contents(database_path('content/pages/privacy.json')), true)['content'])
+        ->where('type', 'kit-prose')
+        ->flatMap(fn (array $section): array => $section['data']['blocks'])
+        ->map(fn (array $block): string => json_encode($block, JSON_UNESCAPED_UNICODE))
+        ->implode(' ');
+
+    expect($words)->not->toMatch('/\b(we|our|ours)\b/i')
+        ->not->toMatch('/sentry/i');
+});

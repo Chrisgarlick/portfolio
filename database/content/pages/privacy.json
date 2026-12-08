@@ -47,7 +47,7 @@
         "title": "PRIVACY AND\n*your data.*",
         "title_size": "large",
         "heading_level": "1",
-        "proof": "Last updated: 25 November 2026",
+        "proof": "Last updated: 8 December 2026",
         "proof_icon": "calendar"
       }
     },
@@ -60,7 +60,7 @@
         "blocks": [
           {
             "kind": "paragraph",
-            "text": "This page explains what I collect when you use chrisgarlick.com, why, how long I keep it and how to have it deleted. I'm Chris Garlick, a web developer in the United Kingdom, and I'm the only person who handles your data. Questions or requests: cgarlick94@gmail.com."
+            "text": "This page explains what I collect when you use chrisgarlick.com, why, how long I keep it and how to have it deleted. I'm Chris Garlick, a web developer in the United Kingdom, and I'm the only person who handles your data. Questions or requests: hello@chrisgarlick.com."
           },
           {
             "kind": "heading",
@@ -215,6 +215,19 @@
               {
                 "cells": [
                   {
+                    "text": "Prospecting and research"
+                  },
+                  {
+                    "text": "To contact UK companies about their website or my work, or to ask market research questions (see Prospecting and research below)"
+                  },
+                  {
+                    "text": "Legitimate interest, Article 6(1)(f)"
+                  }
+                ]
+              },
+              {
+                "cells": [
+                  {
                     "text": "Deletion records"
                   },
                   {
@@ -293,16 +306,68 @@
           {
             "kind": "heading",
             "number": "04",
+            "text": "Prospecting *and research*",
+            "heading_level": "2"
+          },
+          {
+            "kind": "paragraph",
+            "text": "This part is about businesses I contact, not visitors to this site. Now and then I email or message a UK limited company or LLP that hasn't heard from me before, for one of two reasons: to point out two or three things worth fixing on its website, in the hope of web, software or AI work, or to ask a few market research questions about how small businesses work. A research email says it's research, and says that I offer bespoke software and AI help. It never hides a sales pitch."
+          },
+          {
+            "kind": "paragraph",
+            "text": "**What I keep.** The business's name, company number, company type, town and date of incorporation; its website and Instagram account; one business email address it publishes itself; a short summary of what I found on its website; my notes; and the messages I've sent and any replies. I use a general address such as info@ wherever there is one, and a named address only when it's the only one the business publishes. I never guess addresses or buy lists, and I don't use directors' names, home addresses or phone numbers."
+          },
+          {
+            "kind": "paragraph",
+            "text": "**Where it comes from.** Companies House, the business's own website and its Instagram account. Each email says so: \"I found your details on Companies House and your own website.\""
+          },
+          {
+            "kind": "paragraph",
+            "text": "**Why, and the lawful basis.** To find work and to understand what small businesses need, under legitimate interest, Article 6(1)(f). I've written an assessment weighing my interest against yours, and I'll send you a copy if you ask. I only send these emails to limited companies and LLPs, never to sole traders or partnerships, and never more than two to any business: a first message and one follow-up."
+          },
+          {
+            "kind": "paragraph",
+            "text": "**Where it's kept.** Encrypted, on my own computer and on my own server, hosted by DigitalOcean in London, which only I can sign in to. Its backups are encrypted too. Emails go from hello@chrisgarlick.com through Microsoft 365, so copies stay in my sent mail. I never share or sell it."
+          },
+          {
+            "kind": "paragraph",
+            "text": "**How long I keep it.**"
+          },
+          {
+            "kind": "list",
+            "ordered": true,
+            "items": [
+              {
+                "text": "**A business I haven't contacted:** 6 months from when I found it, then deleted."
+              },
+              {
+                "text": "**A business I've contacted:** 6 months after the last message either way. After that I keep only its company number or website address and the date, for 24 months, so I never cold-message it twice."
+              },
+              {
+                "text": "**A business that has asked not to hear from me:** its details 12 months after the last message, then the same one-line record. The do-not-contact entry itself (the email address, website address or company number) is kept for good, so your objection keeps being honoured."
+              },
+              {
+                "text": "**A business that becomes a client:** as for /start briefs above."
+              }
+            ]
+          },
+          {
+            "kind": "paragraph",
+            "text": "**Opting out and objecting.** Reply to any message, or email hello@chrisgarlick.com, and I won't contact you again. You have the right to object to direct marketing at any time, and I'll stop at once, no questions asked. You can also ask to see what I hold, or to have it deleted. If you're not happy with my answer, you can complain to the Information Commissioner's Office at ico.org.uk."
+          },
+          {
+            "kind": "heading",
+            "number": "05",
             "text": "Your *rights*",
             "heading_level": "2"
           },
           {
             "kind": "paragraph",
-            "text": "Under UK GDPR you can ask to see the data I hold about you, correct it, delete it, restrict or object to how I use it, take a copy with you, and withdraw consent at any time. The quickest way to delete everything is the form below. For anything else, email cgarlick94@gmail.com from the address you used, and I'll reply within 30 days. If you're not happy with my answer, you can complain to the Information Commissioner's Office at ico.org.uk."
+            "text": "Under UK GDPR you can ask to see the data I hold about you, correct it, delete it, restrict or object to how I use it, take a copy with you, and withdraw consent at any time. The quickest way to delete everything is the form below. For anything else, email hello@chrisgarlick.com from the address you used, and I'll reply within 30 days. If you're not happy with my answer, you can complain to the Information Commissioner's Office at ico.org.uk."
           },
           {
             "kind": "heading",
-            "number": "05",
+            "number": "06",
             "text": "*Cookies*",
             "heading_level": "2"
           },
@@ -335,7 +400,7 @@
         "blocks": [
           {
             "kind": "heading",
-            "number": "06",
+            "number": "07",
             "text": "Delete *your data*",
             "heading_level": "2"
           },
