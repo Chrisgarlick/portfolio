@@ -47,7 +47,7 @@
         "title": "PRIVACY AND\n*your data.*",
         "title_size": "large",
         "heading_level": "1",
-        "proof": "Last updated: 8 December 2026",
+        "proof": "Last updated: 9 December 2026",
         "proof_icon": "calendar"
       }
     },
@@ -393,6 +393,10 @@
           {
             "kind": "paragraph",
             "text": "**Opting out and objecting.** Reply to any message, or email hello@chrisgarlick.com, and I won't contact you again. You have the right to object to direct marketing at any time, and I'll stop at once, no questions asked. You can also ask to see what I hold, or to have it deleted. If you're not happy with my answer, you can complain to the Information Commissioner's Office at ico.org.uk."
+          },
+          {
+            "kind": "paragraph",
+            "text": "**Instagram accounts I follow.** Some small businesses I find on Instagram I can't message out of the blue, because they're sole traders or aren't on Companies House. I may follow them and now and then like, comment on or reply to their posts. To remember who I follow and when I last engaged, I note their Instagram name, a short name, the kind of business, their town if they show it, and a short note of my own. That's legitimate interest, Article 6(1)(f). I never send them marketing messages: I only talk about work if they message me first. It's kept on my server and is never shared with my other tools. I delete it 6 months after I add them, unless they've messaged me, and sooner if you ask."
           },
           {
             "kind": "heading",
