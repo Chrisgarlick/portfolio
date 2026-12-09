@@ -126,6 +126,20 @@ it('emits the OpenGraph set on every page', function (): void {
         ->toContain('<meta property="article:published_time"');
 });
 
+it('names the card for X too, not only through the og: fallback', function (): void {
+    makeArticle('x-card', 'An article', [
+        'data' => ['excerpt' => 'A short excerpt.'],
+        'seo' => ['og_image' => '/og/article/x-card.jpg', 'og_image_alt' => 'The card for X.'],
+    ]);
+
+    expect(headOf('/article/x-card'))
+        ->toContain('<meta name="twitter:card" content="summary_large_image">')
+        ->toContain('<meta name="twitter:title" content="')
+        ->toContain('<meta name="twitter:description" content="')
+        ->toContain('<meta name="twitter:image" content="'.config('cg-cms.site.domain').'/og/article/x-card.jpg">')
+        ->toContain('<meta name="twitter:image:alt" content="The card for X.">');
+});
+
 it('declines the large-image card when there is no image', function (): void {
     makeArticle('no-image');
 
